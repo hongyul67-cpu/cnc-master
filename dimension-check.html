@@ -1,0 +1,145 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>모의 가공 결과와 요구 치수 비교하기 · CNC</title><style>:root{--ink:#18303c;--blue:#194d64;--pale:#eaf3f4}*{box-sizing:border-box}body{margin:0;background:#f2f5f5;color:var(--ink);font:16px/1.55 system-ui,"맑은 고딕",sans-serif}main{max-width:870px;margin:auto;padding:1rem}header,section{background:white;margin:.8rem 0;padding:clamp(1rem,4vw,2rem);border:1px solid #c3cfd1;border-radius:10px}header{border-top:5px solid var(--blue)}h1,h2,h3{line-height:1.32;margin:.55rem 0}a{color:var(--blue);font-weight:650}button,nav a{color:var(--blue);font:inherit;font-weight:650;background:white;border:1px solid #9cafb5;border-radius:5px;cursor:pointer;padding:.35rem .75rem}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true]{color:white;background:var(--blue)}nav,.controls,.identity{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.slide{margin:.65rem 0;padding:.75rem 1rem;background:var(--pale);border-left:4px solid var(--blue)}.slide p,.task-row p{margin:.35rem 0}button.primary{color:white;background:var(--blue)}label{display:block;font-weight:650;margin:.7rem 0}.identity label{flex:1 1 75px}input,textarea{width:100%;display:block;font:inherit;padding:.4rem;border:1px solid #74878d;border-radius:4px}textarea{min-height:4.3rem}.write{height:1.9rem;border-bottom:1px solid #92a1a4}.task-row{margin:1rem 0}.paper{display:none}[hidden]{display:none!important}.model{margin:.6rem 0;padding:.45rem .65rem;border:1px solid #b5c5c9}.model p{margin:.25rem 0}.model table{width:100%;border-collapse:collapse;font-size:.95em}.model td,.model th{text-align:left;border:1px solid #a7b4b8;padding:.2rem .35rem}.model caption{text-align:left;font-weight:700;padding:.15rem 0}.cd,.prog{font-family:Consolas,"D2Coding",monospace}.cd{font-weight:650;white-space:nowrap}.prog{margin:.2rem 0;padding:0;list-style:none;font-size:.92em}.face{display:flex;gap:.8rem;align-items:flex-start;flex-wrap:wrap}.face>svg{flex:1 1 300px;max-width:380px;height:auto}.face>div{flex:1 1 230px}.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.8fr);gap:1rem;align-items:start}.sim svg{width:100%;height:auto;border:1px solid #c3cfd1;background:#fbfdfd}.readout{font-family:Consolas,"D2Coding",monospace;font-weight:700;background:#14303b;color:#d9f2ff;padding:.35rem .6rem;border-radius:5px;min-height:2.2em}@media(max-width:640px){.sim{grid-template-columns:1fr}}.module-nav{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}
+@page{size:A4 portrait;margin:11mm}@media print{body,main,#worksheet{background:white;color:black;padding:0;margin:0;border:none;max-width:none}main>*:not(#worksheet),#worksheet button,.screen{display:none!important}.paper{display:block}h2{font-size:14pt;margin:0 0 1mm}.model,.task-row{break-inside:avoid}.model{font-size:8.8pt;line-height:1.25;margin:1mm 0;padding:1.4mm 2.5mm}.model table{font-size:8.4pt}.face{flex-wrap:nowrap}.face>svg{width:78mm;flex:none}.prog{font-size:8.4pt}.task-row{margin:1.2mm 0}.task-row p{font-size:9.4pt;margin:0;line-height:1.3}.task-row b{font-size:10.4pt}.write{height:6mm}p.paper{font-size:10pt;margin:1mm 0}}
+.quick{border-top:1px solid #c4cfd3;padding:.8rem 0}.quick p{margin:.3rem 0}.quick button{margin:.25rem .4rem .25rem 0}.quick [role=status]{color:#234e61;font-weight:650}.practice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:.2rem 1.4rem}</style></head>
+<body><main><header><a href="index.html">CNC·컴퓨터응용가공 홈</a><p>CNC · 집중 수업 6~8차시 · 학기 편성 12~17주</p><h1>모의 가공 결과와 요구 치수 비교하기</h1><p>모의 가공으로 만든 판을 도면의 요구 치수와 비교합니다. 도면과 같은 기준면에서 치수를 읽고, 차이의 방향과 크기를 표에 적은 뒤, 차이를 만든 프로그램 블록을 찾아 수정안을 적용하고 다른 치수까지 달라졌는지 확인하세요.</p><p class="screen">기존 과목 홈 「배우기」 12단원 「측정과 검사」 카드와 함께 쓰세요. 모의 화면은 공구 반지름 보정 없이 공구 중심이 윤곽을 따라간 결과를 0.01 mm 단위로 보여 줍니다.</p><nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#simulator">모의 측정 화면</a><a href="#practice">주차별 연습</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header>
+<section id="slides"><h2>설명 슬라이드</h2><article class="slide"><small>12주 · 1차시</small><h3>검사할 치수와 기준면 고르기</h3><p>검사는 도면에 <b>공차</b>(허용되는 차이, 예: 40 ± 0.1)가 붙은 치수부터 고릅니다. 치수는 도면에서 그 치수가 시작한 <b>기준면</b>과 같은 면에 측정 기구를 대고 읽어야 도면과 비교할 수 있습니다.</p><p>시범 · 판 마(가로 60, 홈 위치 20 ± 0.1은 오른쪽 면에서 시작): 홈 위치는 왼쪽 면이 아니라 <b>오른쪽 면</b>에서 홈 옆면까지 읽습니다.</p><p><b>다른 면에서 읽은 값을 도면 치수와 비교하면 어떤 문제가 생길까요?</b></p></article>
+<article class="slide" hidden><small>13주 · 1차시</small><h3>요구 치수와 측정값을 한 표에</h3><p>대조표는 「치수 기호 · 도면 요구(공차 포함) · 모의 측정값 · 차이(측정 − 요구) · 판정」 순서로 적습니다. 차이에는 단위(mm)와 부호를 붙여 <b>큰 쪽(+)인지 작은 쪽(−)인지</b> 방향을 밝힙니다.</p><p>시범 · 판 마의 홈 위치: 요구 20 ± 0.1, 측정 19.40 → 차이 −0.60 mm, 허용 범위 19.9~20.1 밖이므로 불합격.</p><p><b>차이가 +0.05 mm이면 판정은 어떻게 될까요?</b></p></article>
+<article class="slide" hidden><small>14주 · 1차시</small><h3>차이가 시작된 경로 구간 찾기</h3><p>어긋난 치수가 어느 변·면의 위치로 정해지는지 찾고, 그 면을 깎은 블록을 프로그램에서 고릅니다. 그 블록의 <b>시작점과 끝점</b>을 다시 읽어 도면 좌표와 비교하면 오류가 처음 들어간 블록을 알 수 있습니다.</p><p>한 끝점이 틀리면 그 점을 공유하는 <b>앞뒤 두 변</b>이 함께 달라집니다. 그래서 치수 두 개가 같은 크기로 반대 방향(−와 +)으로 어긋났다면 그 둘이 공유하는 점부터 확인합니다.</p><p><b>전체 길이처럼 맞는 치수는 오류 블록을 찾을 때 어떤 도움이 될까요?</b></p></article>
+<article class="slide" hidden><small>15주 · 2차시</small><h3>수정안 적용과 다른 치수 비교</h3><p>수정안을 하나 골라 적용한 뒤에는 고치려던 치수만 보지 말고 <b>모든 검사 치수를 다시</b> 잽니다. 한 블록을 고쳐도 그 블록과 점을 공유하는 다른 변의 길이나 방향이 함께 바뀔 수 있기 때문입니다.</p><p>수정 전후 비교표는 「치수 · 수정 전 · 수정 후 · 바뀜 여부」로 적고, 새로 생긴 문제(기울어진 면 등)도 따로 적습니다.</p><p><b>고치려던 치수는 맞았는데 다른 면이 기울어졌다면 그 수정안을 쓸 수 있을까요?</b></p></article>
+<article class="slide" hidden><small>16주 · 1차시</small><h3>짝 재검사 — 같은 기준면으로 읽었나</h3><p>짝이 지정한 치수를 모의 측정 화면에서 다시 재고, 짝의 기록과 비교합니다. 값이 다르면 먼저 <b>어느 면을 기준으로 읽었는지</b> 확인합니다. 기준면이 다르면 같은 형상에서도 다른 값이 나옵니다.</p><p>재검사 기록: 「치수 기호 · 짝의 값과 기준면 · 내 값과 기준면 · 도면의 기준면 · 맞는 값」.</p><p><b>두 사람의 값이 다를 때 도면의 무엇을 보면 어느 쪽이 맞는지 알 수 있을까요?</b></p></article>
+<article class="slide" hidden><small>17주 · 2차시</small><h3>검사표와 수정안 정리하기</h3><p>도면 · 모의 경로 · 검사표를 한데 모아, <b>확인한 수정 효과</b>(측정으로 맞음을 확인한 치수)와 <b>남은 문제</b>(아직 확인하지 못했거나 새로 생긴 문제)를 구분해 적습니다.</p><p>남은 문제에는 모의 화면이 다루지 않는 것(공구 반지름 보정, 실제 공구 마모·측정 오차)도 포함해, 실제 가공 전에 무엇을 더 확인할지 밝힙니다.</p><p><b>모의 검사에서 모두 합격이면 실제 가공품도 합격이라고 할 수 있을까요?</b></p></article><div class="controls"><button id="prev" type="button">이전 장</button><output id="position" aria-live="polite"></output><button id="next" type="button">다음 장</button></div></section>
+<section id="simulator"><h2>모의 측정 화면</h2><p>프로그램 판을 고르고, 잴 치수 단추를 누르세요. 치수는 도면과 같은 기준면에서 잰 값이 나옵니다. 「오른쪽 면 기준」 단추는 짝 재검사 때 기준면을 바꿔 읽으면 어떻게 되는지 보는 용도입니다.</p><div class="controls"><button type="button" class="pick" data-run="orig" aria-pressed="true">원래 프로그램</button><button type="button" class="pick" data-run="fixA" aria-pressed="false">수정안 ㉠</button><button type="button" class="pick" data-run="fixB" aria-pressed="false">수정안 ㉡</button></div><div class="controls" style="margin-top:.5rem"><button type="button" class="meas" data-dim="A">A 재기</button><button type="button" class="meas" data-dim="B">B 재기</button><button type="button" class="meas" data-dim="C">C 재기</button><button type="button" class="meas" data-dim="D">D 재기</button><button type="button" class="meas" data-dim="E">E 재기</button><button type="button" class="meas" data-dim="DR">D를 오른쪽 면 기준으로 재기</button></div><div class="sim"><svg id="simsvg" viewBox="0 0 330 240" role="img" aria-label="모의 가공한 판 라"><path id="part" fill="#e3edf0" stroke="#c2410c" stroke-width="2.4" stroke-linejoin="round"/><path id="mline" fill="none" stroke="#194d64" stroke-width="1.4" stroke-dasharray="5 3"/></svg><div><p class="readout" id="readout" aria-live="polite"></p><p id="simnote" role="status"></p></div></div></section>
+<section id="practice"><h2>주차별 연습</h2><p>학습지의 판 라와 다른 값으로 한 문항씩 풀어 보세요. 한 번 고르면 풀이가 나옵니다.</p><div class="practice-grid"><div class="quick" data-correct="0" data-explanation="도면에서 그 치수가 시작한 면이 기준면입니다. 그 면에 기구를 대고 읽어야 도면 치수와 비교할 수 있습니다."><small>12주 · 기준면</small><p><b>홈 위치 25 ± 0.1이 도면에서 아래 면부터 적혀 있다. 측정할 때 기구를 댈 면은?</b></p><button type="button">아래 면</button><button type="button">위 면</button><p role="status"></p></div>
+<div class="quick" data-correct="1" data-explanation="차이는 측정 − 요구입니다. 29.70 − 30 = −0.30 mm이고, 허용 범위 29.9~30.1 밖이라 불합격입니다."><small>13주 · 차이와 판정</small><p><b>요구 30 ± 0.1, 모의 측정 29.70. 차이와 판정은?</b></p><button type="button">+0.30 mm, 합격</button><button type="button">−0.30 mm, 불합격</button><p role="status"></p></div>
+<div class="quick" data-correct="0" data-explanation="두 치수가 같은 크기로 반대 방향으로 어긋났다면 둘이 공유하는 점(꺾이는 점)의 좌표가 틀렸을 가능성이 큽니다."><small>14주 · 오류 구간</small><p><b>이웃한 두 변이 하나는 −1.00, 하나는 +1.00 어긋났다. 먼저 확인할 곳은?</b></p><button type="button">두 변이 만나는 점을 끝점으로 가진 블록</button><button type="button">프로그램 첫 블록의 G54</button><p role="status"></p></div>
+<div class="quick" data-correct="1" data-explanation="한 블록을 고쳐도 점을 공유하는 다른 변이 바뀔 수 있으므로 모든 검사 치수를 다시 잽니다."><small>15주 · 수정 후 검사</small><p><b>수정안을 적용한 뒤 다시 잴 치수는?</b></p><button type="button">고치려던 치수 하나</button><button type="button">검사표의 모든 치수</button><p role="status"></p></div>
+<div class="quick" data-correct="0" data-explanation="값이 다르면 먼저 서로 어느 면을 기준으로 읽었는지, 도면은 어느 면에서 시작했는지 확인합니다."><small>16주 · 짝 재검사</small><p><b>같은 치수를 짝은 35.00, 나는 25.00으로 읽었다. 먼저 확인할 것은?</b></p><button type="button">각자 읽은 기준면과 도면의 기준면</button><button type="button">두 값의 평균 30.00을 기록</button><p role="status"></p></div>
+<div class="quick" data-correct="1" data-explanation="모의 화면은 공구 반지름 보정, 공구 마모, 실제 측정 오차를 다루지 않으므로 실제 가공품은 따로 측정해 확인해야 합니다."><small>17주 · 남은 문제</small><p><b>모의 검사에서 모든 치수가 합격일 때 알맞은 정리는?</b></p><button type="button">실제 가공품 검사는 필요 없다</button><button type="button">실제 가공 뒤 공구 보정·측정으로 다시 확인할 문제를 남긴다</button><p role="status"></p></div></div></section>
+<section id="worksheet"><h2>모의 가공 결과와 요구 치수 학습지</h2><p class="paper">CNC 6~8차시 · 12~17주　반 ______　번호 ______　이름 ____________</p><div class="model"><div class="face"><svg viewBox="0 0 330 240" role="img" aria-labelledby="dtitle ddesc"><title id="dtitle">판 라 도면과 검사 치수 A~E</title><desc id="ddesc">판 라는 가로 80, 높이 50이며 오른쪽 아래쪽이 높이 30인 계단이다. 치수 A 80±0.1(왼쪽 면부터), B 50±0.1(아래 면부터), C 30±0.1(아래 면부터), D 40±0.1(왼쪽 면에서 계단 수직면까지), E 40±0.1(계단 수직면에서 오른쪽 면까지). 원점은 왼쪽 아래 모서리.</desc><defs><marker id="ar" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#1d4350"/></marker></defs><path d="M60 190H270V111H165V58H60Z" fill="#eef4f5" stroke="#1d4350" stroke-width="2.4"/><g fill="none" stroke="#1d4350" stroke-width="0.8"><path d="M60 194V226M270 194V226M60 54V18M165 54V18M270 107V18M56 190H22M56 58H22M274 190H306M274 111H306"/><path d="M60 220H270M28 190V58M300 190V111M60 26H165M165 26H270" marker-start="url(#ar)" marker-end="url(#ar)"/></g><g fill="#153546" font-size="11" text-anchor="middle"><text x="165" y="216">A 80±0.1</text><text x="16" y="128" transform="rotate(-90 16 128)">B 50±0.1</text><text x="318" y="154" transform="rotate(-90 318 154)">C 30±0.1</text><text x="112" y="20">D 40±0.1</text><text x="217" y="20">E 40±0.1</text></g><g fill="#9a3b10" font-size="11" font-weight="700"><circle cx="60" cy="190" r="3.2"/><text x="66" y="183">⊕ 원점</text></g></svg>
+<div><p><b>원래 프로그램</b>(공구 중심이 윤곽을 따름)</p><ol class="prog"><li>N10 G90 G54 G00 X-15.0 Y0 ;</li><li>N20 G01 X80.0 F120 ;</li><li>N30 Y30.0 ;</li><li>N40 X38.0 ;</li><li>N50 Y50.0 ;</li><li>N60 X0 ;</li><li>N70 Y0 ;</li><li>N80 G00 X-15.0 ;</li></ol><p><b>수정안</b>　㉠ N40을 <span class="cd">X40.0 ;</span>으로 고친다.　㉡ N40은 두고 N50을 <span class="cd">X40.0 Y50.0 ;</span>으로 고친다.</p><p><b>짝의 재검사 기록</b>　「D 42.00 — 오른쪽 면에 기구를 대고 계단 수직면까지 읽음. 도면 40보다 크다.」</p></div></div></div>
+<div class="task-row"><b>12주 · 모의 검사 위치도</b><p>A~E 가운데 검사할 치수와 각 치수의 기준면을 도면에서 찾아 쓰고, 모의 측정 화면에서 그 면부터 읽은 값을 적으세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>13주 · 요구 치수 대조표</b><p>A~E의 도면 요구·모의 측정값·차이(측정 − 요구, mm와 부호)·판정을 한 표로 쓰세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>14주 · 오차 구간 메모</b><p>어긋난 치수가 공유하는 점을 찾고, 그 점을 끝점으로 가진 블록의 시작·끝 좌표를 도면 좌표와 다시 비교해 오류 블록을 쓰세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>15주 · 수정 전후 비교표</b><p>수정안 ㉠·㉡을 각각 적용해 A~E를 다시 재고, 고치려던 치수 말고 달라진 것과 새로 생긴 문제를 비교해 쓸 수정안을 고르세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>16주 · 짝 재검사 기록</b><p>짝의 D 기록을 모의 측정 화면에서 다시 재고, 짝의 기준면·내 기준면·도면의 기준면을 비교해 맞는 값을 쓰세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>17주 · 모의 검사표와 수정안</b><p>고른 수정안으로 확인한 수정 효과와, 모의 화면으로 확인하지 못해 실제 가공 전후에 더 확인할 남은 문제를 구분해 쓰세요.</p><div class="write"></div><div class="write"></div></div>
+<button id="print" type="button">빈 학습지 A4 인쇄</button></section>
+<section id="assignment"><h2>개인 파일 과제 · 모의 검사표와 수정안</h2><a href="#worksheet">판 라 도면·프로그램·수정안 다시 보기</a> <a href="#simulator">모의 측정 화면 열기</a><form id="answer" data-tool="dimcheck" data-task="CNC 6~8차시 · 모의 가공 결과와 요구 치수 비교하기"><div class="identity"><label>반<input name="cls" maxlength="40" required></label><label>번호<input name="num" maxlength="20" required></label><label>이름<input name="student" maxlength="40" required></label></div>
+<label>12주 · 모의 검사 위치도<textarea name="part1" placeholder="검사할 치수와 각 기준면, 그 면부터 읽은 모의 측정값을 쓰세요." maxlength="700" required></textarea></label>
+<label>13주 · 요구 치수 대조표<textarea name="part2" placeholder="A~E의 요구·측정·차이(mm, 부호)·판정을 쓰세요." maxlength="700" required></textarea></label>
+<label>14주 · 오차 구간 메모<textarea name="part3" placeholder="어긋난 치수가 공유하는 점, 오류 블록과 그 시작·끝 좌표를 도면 좌표와 비교해 쓰세요." maxlength="600" required></textarea></label>
+<label>15주 · 수정 전후 비교표<textarea name="part4" placeholder="수정안 ㉠·㉡ 적용 뒤 A~E와 새로 생긴 문제를 비교하고, 쓸 수정안을 고르세요." maxlength="700" required></textarea></label>
+<label>16주 · 짝 재검사 기록<textarea name="part5" placeholder="짝의 D 기록을 다시 재고 기준면을 비교해 맞는 값을 쓰세요." maxlength="600" required></textarea></label>
+<label>17주 · 모의 검사표와 수정안<textarea name="part6" placeholder="확인한 수정 효과와 남은 문제를 구분해 쓰세요." maxlength="700" required></textarea></label><button class="primary" type="submit">답안 파일 내려받기</button><p role="status" id="status"></p><p>내려받은 파일을 선생님이 안내한 곳에 제출하세요.</p></form></section><nav class="module-nav screen" aria-label="과목 안 이동"><a href="index.html">← CNC·컴퓨터응용가공 홈(배우기·코드 도감)</a> <a href="path-trace.html">← 3~5차시 · 프로그램과 모의 공구 경로</a></nav></main><script>'use strict';
+const slides = Array.from(document.querySelectorAll('.slide'));
+const prev = document.querySelector('#prev');
+const next = document.querySelector('#next');
+let current = 0;
+
+function showSlide(index) {
+  current = index;
+  slides.forEach((slide, i) => slide.hidden = i !== index);
+  document.querySelector('#position').textContent = (index + 1) + ' / ' + slides.length;
+  prev.disabled = index === 0;
+  next.disabled = index === slides.length - 1;
+}
+prev.addEventListener('click', () => showSlide(current - 1));
+next.addEventListener('click', () => showSlide(current + 1));
+showSlide(0);
+
+/* 모의 측정: 공작물 좌표(mm) → 그림 좌표 (1 mm = 2.625) */
+const sx = x => 60 + x * 2.625;
+const sy = y => 190 - y * 2.625;
+const RUNS = {
+  orig: {name:'원래 프로그램', riserBottom:38, riserTop:38},
+  fixA: {name:'수정안 ㉠', riserBottom:40, riserTop:40},
+  fixB: {name:'수정안 ㉡', riserBottom:38, riserTop:40}
+};
+const part = document.querySelector('#part');
+const mline = document.querySelector('#mline');
+const readout = document.querySelector('#readout');
+const note = document.querySelector('#simnote');
+let run = 'orig';
+const mm = v => v.toFixed(2);
+function draw() {
+  const r = RUNS[run];
+  part.setAttribute('d', 'M' + sx(0) + ' ' + sy(0) + 'H' + sx(80) + 'V' + sy(30) + 'H' + sx(r.riserBottom) + 'L' + sx(r.riserTop) + ' ' + sy(50) + 'H' + sx(0) + 'Z');
+  mline.setAttribute('d', '');
+  readout.textContent = r.name + ' · 잴 치수를 고르세요';
+  note.textContent = '';
+}
+function measure(dim) {
+  const r = RUNS[run];
+  const slanted = r.riserBottom !== r.riserTop;
+  let text, line, how;
+  if (dim === 'A') { text = 'A ' + mm(80); line = [[0,-6],[80,-6]]; how = '왼쪽 면부터 오른쪽 면까지'; }
+  if (dim === 'B') { text = 'B ' + mm(50); line = [[-6,0],[-6,50]]; how = '아래 면부터 위 면까지'; }
+  if (dim === 'C') { text = 'C ' + mm(30); line = [[86,0],[86,30]]; how = '아래 면부터 계단 윗면까지'; }
+  if (dim === 'D') {
+    text = slanted ? 'D 아래 끝 ' + mm(r.riserBottom) + ' / 위 끝 ' + mm(r.riserTop) : 'D ' + mm(r.riserBottom);
+    line = [[0,40],[r.riserBottom + (r.riserTop - r.riserBottom) * 0.5,40]]; how = '왼쪽 면부터 계단 수직면까지';
+  }
+  if (dim === 'E') {
+    text = slanted ? 'E 아래 끝 ' + mm(80 - r.riserBottom) + ' (계단 윗면 길이)' : 'E ' + mm(80 - r.riserBottom);
+    line = [[r.riserBottom,24],[80,24]]; how = '계단 수직면부터 오른쪽 면까지';
+  }
+  if (dim === 'DR') {
+    text = 'D(오른쪽 면 기준) ' + mm(80 - r.riserBottom);
+    line = [[80,24],[r.riserBottom,24]]; how = '오른쪽 면부터 계단 수직면까지 — 도면의 D와 기준면이 다릅니다';
+  }
+  mline.setAttribute('d', 'M' + sx(line[0][0]) + ' ' + sy(line[0][1]) + 'L' + sx(line[1][0]) + ' ' + sy(line[1][1]));
+  readout.textContent = r.name + ' · ' + text + ' mm';
+  note.textContent = '잰 곳: ' + how + (slanted && (dim === 'D' || dim === 'E') ? '. 계단 수직면이 기울어 위아래 값이 다릅니다.' : '.');
+}
+document.querySelectorAll('.pick').forEach(button => button.addEventListener('click', () => {
+  run = button.dataset.run;
+  document.querySelectorAll('.pick').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+  draw();
+}));
+document.querySelectorAll('.meas').forEach(button => button.addEventListener('click', () => measure(button.dataset.dim)));
+draw();
+
+document.querySelectorAll('.quick').forEach(card => {
+  const choices = card.querySelectorAll('button');
+  choices.forEach((button, index) => button.addEventListener('click', () => {
+    for (const choice of choices) choice.disabled = true;
+    const result = card.querySelector('[role=status]');
+    const correct = index === Number(card.dataset.correct);
+    result.textContent = (correct ? '맞았습니다. ' : '다시 살펴보세요. ') + card.dataset.explanation;
+  }));
+});
+document.querySelector('#print').addEventListener('click', () => window.print());
+
+const form = document.querySelector('#answer');
+let previous = '';
+let id = '';
+form.addEventListener('input', event => event.target.setCustomValidity(''));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  for (const field of form.querySelectorAll('[required]')) {
+    if (!field.value.trim()) {
+      field.setCustomValidity('내용을 입력하세요.');
+      field.reportValidity();
+      return;
+    }
+  }
+  const read = key => form.elements.namedItem(key).value.trim();
+  const answers = Array.from(form.querySelectorAll('textarea'), field =>
+    field.labels[0].textContent.trim() + ' · ' + field.value.trim());
+  const payload = {type:'practice-answer-v1', tool:form.dataset.tool, cls:read('cls'), num:read('num'),
+    name:read('student'), task:form.dataset.task, answers};
+  const signature = JSON.stringify(payload);
+  if (previous !== signature) { id = crypto.randomUUID(); previous = signature; }
+  const file = new Blob([JSON.stringify({...payload,id},null,2)], {type:'application/json'});
+  const url = URL.createObjectURL(file);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = [payload.cls,payload.num,payload.name,payload.tool].join('_').replace(/[<>:"/\\|?*]/g,'_') + '.json';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url),30000);
+  document.querySelector('#status').textContent = '답안 파일을 내려받았습니다. 선생님이 안내한 곳에 제출하세요.';
+});</script>
+<script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
+</body></html>
