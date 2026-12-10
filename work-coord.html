@@ -1,0 +1,95 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>공작물 기준 좌표 읽기 · CNC</title><style>:root{--ink:#18303c;--blue:#194d64;--pale:#eaf3f4}*{box-sizing:border-box}body{margin:0;background:#f2f5f5;color:var(--ink);font:16px/1.55 system-ui,"맑은 고딕",sans-serif}main{max-width:870px;margin:auto;padding:1rem}header,section{background:white;margin:.8rem 0;padding:clamp(1rem,4vw,2rem);border:1px solid #c3cfd1;border-radius:10px}header{border-top:5px solid var(--blue)}h1,h2,h3{line-height:1.32;margin:.55rem 0}a{color:var(--blue);font-weight:650}button,nav a{color:var(--blue);font:inherit;font-weight:650;background:white;border:1px solid #9cafb5;border-radius:5px;cursor:pointer;padding:.35rem .75rem}button:disabled{opacity:.45;cursor:default}nav,.controls,.identity{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.slide{margin:.65rem 0;padding:.75rem 1rem;background:var(--pale);border-left:4px solid var(--blue)}.slide p,.task-row p{margin:.35rem 0}button.primary{color:white;background:var(--blue)}label{display:block;font-weight:650;margin:.7rem 0}.identity label{flex:1 1 75px}input,textarea{width:100%;display:block;font:inherit;padding:.4rem;border:1px solid #74878d;border-radius:4px}textarea{min-height:4.3rem}.write{height:1.9rem;border-bottom:1px solid #92a1a4}.task-row{margin:1rem 0}.paper{display:none}[hidden]{display:none!important}.model{margin:.6rem 0;padding:.45rem .65rem;border:1px solid #b5c5c9}.model p{margin:.25rem 0}.model svg{display:block;width:100%;max-width:400px;height:auto}.face{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}.face>div{flex:1 1 260px}.cd{font-family:Consolas,"D2Coding",monospace;font-weight:650;white-space:nowrap}.grid-row{display:flex;gap:1rem;align-items:flex-start;flex-wrap:wrap}.grid-row>div{flex:1 1 260px}svg.grid{width:200px;max-width:100%;height:auto}.module-nav{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}
+@page{size:A4 portrait;margin:11mm}@media print{body,main,#worksheet{background:white;color:black;padding:0;margin:0;border:none;max-width:none}main>*:not(#worksheet),#worksheet button,.screen{display:none!important}.paper{display:block}h2{font-size:14pt;margin:0 0 1mm}.model,.task-row{break-inside:avoid}.model{font-size:9pt;line-height:1.3;margin:1mm 0;padding:1.5mm 2.5mm}.model svg{width:84mm}.face{flex-wrap:nowrap}.task-row{margin:1.4mm 0}.task-row p{font-size:9.6pt;margin:0;line-height:1.3}.task-row b{font-size:10.6pt}.write{height:6.4mm}.grid-row{flex-wrap:nowrap}svg.grid{width:50mm}p.paper{font-size:10pt;margin:1mm 0}}
+.quick{border-top:1px solid #c4cfd3;padding:.8rem 0}.quick p{margin:.3rem 0}.quick button{margin:.25rem .4rem .25rem 0}.quick [role=status]{color:#234e61;font-weight:650}.practice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:.2rem 1.4rem}</style></head>
+<body><main><header><a href="index.html">CNC·컴퓨터응용가공 홈</a><p>CNC · 집중 수업 1~2차시 · 학기 편성 1~5주</p><h1>공작물 기준 좌표 읽기</h1><p>머시닝센터에서 공작물을 깎으려면 먼저 「어디를 0으로 볼지」를 정해야 합니다. 도면에서 기준면을 찾아 프로그램 원점을 정하고, 기계 좌표와 공작물 좌표를 구별하며, 절대지령(G90)과 증분지령(G91)으로 같은 꼭짓점을 읽어 보세요.</p><p class="screen">기존 과목 홈 「배우기」의 9단원 「공작물 좌표계 — G54 ~ G59」, 「절대·증분지령 — G90 과 G91」 카드와 함께 쓰세요.</p><nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#practice">주차별 연습</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header>
+<section id="slides"><h2>설명 슬라이드</h2><article class="slide"><small>1주 · 1차시</small><h3>기준면에서 프로그램 원점 정하기</h3><p>도면의 치수가 공통으로 시작하는 면을 <b>기준면</b>이라고 합니다. 머시닝센터에서는 보통 기준면 두 개가 만나는 모서리를 <b>프로그램 원점</b>(X0, Y0)으로 정해야 도면 치수를 그대로 좌표로 쓸 수 있습니다.</p><p>시범 · 판 나(가로 50, 세로 30): 치수 50과 30, 구멍 위치 15가 모두 오른쪽 면과 위쪽 면에서 시작합니다. 그러니 기준면은 오른쪽 면·위쪽 면이고, 두 면이 만나는 오른쪽 위 모서리에 원점 표시(⊕)를 합니다.</p><p><b>치수가 여러 면에서 제각각 시작하면 좌표를 적을 때 무엇이 불편할까요?</b></p></article>
+<article class="slide" hidden><small>2주 · 1차시</small><h3>기계 좌표와 공작물 좌표</h3><p>기계에는 제작할 때 정해진 고유한 점, <b>기계원점</b>이 있고 이 점에서 잰 값이 <b>기계 좌표</b>입니다. 공작물을 테이블에 올리면 위치가 매번 달라지므로, 공작물의 프로그램 원점이 기계 좌표로 어디인지 재어 <b>G54</b>(공작물 좌표계 1번)에 등록합니다. 그 뒤로 프로그램은 <b>공작물 좌표</b>로 씁니다.</p><p>시범 · 판 나의 G54에 X-320.000 Y-160.000이 등록되어 있으면 공작물 좌표 X-50.000 Y-30.000인 점은 기계 좌표로 X-370.000 Y-190.000입니다. (공작물 좌표 + 등록값 = 기계 좌표)</p><p><b>공작물을 옮겨 다시 고정하면 G54 값과 프로그램 중 무엇을 고쳐야 할까요?</b></p></article>
+<article class="slide" hidden><small>3주 · 1차시</small><h3>절대좌표로 꼭짓점 적기</h3><p><b>절대지령(G90)</b>은 원점에서 본 좌표입니다. 꼭짓점마다 「원점에서 X로 몇, Y로 몇」을 읽어 (X, Y)로 적습니다. 원점보다 왼쪽·아래이면 부호가 −입니다.</p><p>이웃한 두 꼭짓점의 좌표 차이(뒤 점 − 앞 점)를 구하면 그 변을 따라 X·Y로 얼마나 움직였는지 알 수 있습니다. 시범 · 판 나에서 (−50, 0) → (−50, −30)의 차이는 X 0, Y −30입니다.</p><p><b>좌표 차이가 X와 Y 모두 0이 아니면 그 변은 어떤 모양일까요?</b></p></article>
+<article class="slide" hidden><small>4주 · 2차시</small><h3>증분지령을 격자에 옮기기</h3><p><b>증분지령(G91)</b>은 지금 있는 자리에서 움직일 양입니다. <span class="cd">G91 X30.0 ;</span>은 「오른쪽으로 30」, <span class="cd">Y-10.0 ;</span>은 「아래로 10」입니다. 격자에서 한 블록씩 화살표로 옮겨 그리면 끝점이 생깁니다.</p><p>옮겨 그린 끝점을 절대좌표 꼭짓점과 대조하면 증분 목록의 어느 블록이 틀렸는지 찾을 수 있습니다. 한 블록이 틀리면 그 뒤 끝점이 <b>모두 같은 양만큼</b> 어긋나므로, 처음 어긋난 블록을 찾습니다.</p><p><b>증분 이동량을 모두 더하면, 닫힌 윤곽을 한 바퀴 돈 경우 얼마가 되어야 할까요?</b></p></article>
+<article class="slide" hidden><small>5주 · 2차시</small><h3>원점을 옮기면 바뀌는 것과 그대로인 것</h3><p>같은 공작물이라도 원점을 다른 모서리로 옮기면 <b>모든 꼭짓점의 좌표가 같은 양만큼 바뀝니다</b>. 그러나 변의 길이, 두 점 사이의 좌표 차이(증분 이동량)는 형상이 그대로이므로 <b>바뀌지 않습니다</b>.</p><p>시범 · 판 나의 원점을 오른쪽 위에서 왼쪽 아래로 옮기면 (−50, −30)이던 점이 (0, 0)이 되고, 모든 점에 X +50, Y +30을 더합니다. 가로 50과 세로 30은 그대로입니다.</p><p><b>원점을 옮긴 사본을 짝과 바꿔 볼 때 어떤 값으로 서로 맞게 그렸는지 확인할까요?</b></p></article><div class="controls"><button id="prev" type="button">이전 장</button><output id="position" aria-live="polite"></output><button id="next" type="button">다음 장</button></div></section>
+<section id="practice"><h2>주차별 연습</h2><p>학습지의 판 가와 다른 값으로 한 문항씩 풀어 보세요. 한 번 고르면 풀이가 나옵니다.</p><div class="practice-grid"><div class="quick" data-correct="1" data-explanation="치수가 시작하는 면이 기준면입니다. 모든 치수가 왼쪽 면과 아래 면에서 시작하면 두 면이 만나는 왼쪽 아래 모서리가 원점으로 알맞습니다."><small>1주 · 기준면</small><p><b>도면의 가로 치수는 모두 왼쪽 면에서, 세로 치수는 모두 아래 면에서 시작한다. 프로그램 원점으로 알맞은 곳은?</b></p><button type="button">공작물 한가운데</button><button type="button">왼쪽 아래 모서리</button><p role="status"></p></div>
+<div class="quick" data-correct="0" data-explanation="공작물 좌표에 G54 등록값을 더하면 기계 좌표입니다. 10 + (−200) = −190, 20 + (−100) = −80입니다."><small>2주 · 기계 좌표</small><p><b>G54에 X-200.000 Y-100.000이 등록되어 있다. 공작물 좌표 X10.000 Y20.000은 기계 좌표로?</b></p><button type="button">X-190.000 Y-80.000</button><button type="button">X210.000 Y120.000</button><p role="status"></p></div>
+<div class="quick" data-correct="1" data-explanation="뒤 점에서 앞 점을 뺍니다. X는 35 − 35 = 0, Y는 25 − 5 = 20입니다."><small>3주 · 좌표 차이</small><p><b>꼭짓점 (35, 5)에서 다음 꼭짓점 (35, 25)로 갈 때 좌표 차이는?</b></p><button type="button">X 35, Y 20</button><button type="button">X 0, Y 20</button><p role="status"></p></div>
+<div class="quick" data-correct="0" data-explanation="(10, 10)에서 X로 +30, 이어서 Y로 −10을 움직이면 (40, 0)에 닿습니다."><small>4주 · 증분 이동</small><p><b>공구가 (10, 10)에 있다. <span class="cd">G91 X30.0 ;</span> 다음 <span class="cd">Y-10.0 ;</span>을 실행하면 끝점은?</b></p><button type="button">(40, 0)</button><button type="button">(30, −10)</button><p role="status"></p></div>
+<div class="quick" data-correct="1" data-explanation="원점을 옮기면 좌표는 바뀌지만, 두 점 사이의 길이와 좌표 차이는 형상이 그대로라서 바뀌지 않습니다."><small>5주 · 원점 이동</small><p><b>원점을 옆 모서리로 옮긴 사본에서 그대로인 값은?</b></p><button type="button">각 꼭짓점의 절대좌표</button><button type="button">이웃한 두 꼭짓점 사이의 길이</button><p role="status"></p></div></div></section>
+<section id="worksheet"><h2>공작물 기준 좌표 학습지</h2><p class="paper">CNC 1~2차시 · 1~5주　반 ______　번호 ______　이름 ____________</p><div class="model"><div class="face"><svg viewBox="0 0 360 262" role="img" aria-labelledby="ptitle pdesc"><title id="ptitle">판 가 도면 (평면, 격자 한 칸 10 mm)</title><desc id="pdesc">윤곽 꼭짓점 P1~P5인 판. 가로 전체 80, 세로 전체 60. 오른쪽 변 높이 40, 위쪽 변 길이 60이며 P3에서 P4로 비스듬히 잘린 모서리가 있다. 치수 80과 60(위쪽)은 왼쪽 면에서, 치수 60(왼쪽)과 40은 아래 면에서 시작한다. 격자 한 칸은 10 mm.</desc><defs><marker id="ar" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#1d4350"/></marker></defs>
+<path d="M60 40V220M90 40V220M120 40V220M150 40V220M180 40V220M210 40V220M240 40V220M270 40V220M300 40V220M60 40H300M60 70H300M60 100H300M60 130H300M60 160H300M60 190H300M60 220H300" fill="none" stroke="#c7d3d6" stroke-width="0.7"/>
+<path d="M60 220H300V100L240 40H60Z" fill="none" stroke="#1d4350" stroke-width="2.6" stroke-linejoin="round"/>
+<g fill="none" stroke="#1d4350" stroke-width="0.8"><path d="M60 224V252M300 224V252M60 36V10M240 36V10M304 220H336M304 100H336M56 220H22M56 40H22"/><path d="M60 246H300M60 16H240M330 220V100M28 220V40" marker-start="url(#ar)" marker-end="url(#ar)"/></g>
+<g fill="#153546" font-size="13" text-anchor="middle"><text x="180" y="242">80</text><text x="150" y="12">60</text><text x="344" y="164">40</text><text x="16" y="134">60</text></g>
+<g fill="#1d4350"><circle cx="60" cy="220" r="3"/><circle cx="300" cy="220" r="3"/><circle cx="300" cy="100" r="3"/><circle cx="240" cy="40" r="3"/><circle cx="60" cy="40" r="3"/></g>
+<g fill="#9a3b10" font-size="12" font-weight="700"><text x="66" y="212">P1</text><text x="278" y="212">P2</text><text x="278" y="114">P3</text><text x="222" y="58">P4</text><text x="66" y="58">P5</text></g>
+<text x="180" y="260" font-size="10" text-anchor="middle" fill="#153546">격자 한 칸 = 10 mm</text></svg>
+<div><p><b>교사 지정</b>　이 판의 프로그램 원점은 기준면 두 개가 만나는 모서리로 한다.</p><p><b>기계 화면</b>　G54 등록값 X-250.000 Y-120.000<br>화면 ㉮ <span class="cd">X-170.000 Y-80.000</span>　화면 ㉯ <span class="cd">X60.000 Y60.000</span><br>(㉮·㉯ 가운데 하나는 기계 좌표, 하나는 공작물 좌표로 표시한 값)</p><p><b>교사가 준 증분 목록</b>(P1에서 출발)<br><span class="cd">G91 X80.0 ;</span>　<span class="cd">Y40.0 ;</span>　<span class="cd">X-20.0 Y-20.0 ;</span>　<span class="cd">X-60.0 ;</span>　<span class="cd">Y-60.0 ;</span></p><p><b>원점을 옮긴 사본</b>　원점을 P5(왼쪽 위 모서리)로 옮겨 다시 쓴다.</p></div></div></div>
+<div class="task-row"><b>1주 · 공작물 원점 표시도</b><p>판 가의 치수 네 개가 어느 면에서 시작하는지 쓰고, 기준면 두 개와 프로그램 원점이 되는 꼭짓점을 도면에 ⊕로 표시하세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>2주 · 좌표 기준 비교표</b><p>화면 ㉮·㉯가 각각 기계 좌표인지 공작물 좌표인지, 어느 꼭짓점인지 쓰고, 둘 중 하나를 다른 기준의 좌표로 바꿔 쓰세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>3주 · 꼭짓점 좌표표</b><p>P1~P5의 절대좌표(G90)를 쓰고, P1→P2→P3→P4→P5→P1 순서로 이웃한 두 점의 좌표 차이를 구하세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row grid-row"><div><b>4주 · 두 좌표 표현 비교도</b><p>증분 목록을 오른쪽 빈 격자에 화살표로 옮겨 그리고, 블록마다 끝점을 3주의 절대좌표와 대조해 처음 어긋난 블록과 바르게 고친 블록을 쓰세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div><svg class="grid" viewBox="0 0 200 236" role="img" aria-label="증분 이동을 옮겨 그릴 빈 격자, 한 칸 10 mm, 출발점 P1 표시"><path d="M10 10V226M28 10V226M46 10V226M64 10V226M82 10V226M100 10V226M118 10V226M136 10V226M154 10V226M172 10V226M190 10V226M10 10H190M10 28H190M10 46H190M10 64H190M10 82H190M10 100H190M10 118H190M10 136H190M10 154H190M10 172H190M10 190H190M10 208H190M10 226H190" fill="none" stroke="#b9c7ca" stroke-width="0.7"/><circle cx="28" cy="136" r="3.5" fill="#9a3b10"/><text x="33" y="131" font-size="11" font-weight="700" fill="#9a3b10">출발 P1</text><text x="100" y="232" font-size="10" text-anchor="middle" fill="#153546">격자 한 칸 = 10 mm</text></svg></div>
+<div class="task-row"><b>5주 · 원점과 좌표표</b><p>원점을 P5로 옮긴 사본의 P1~P5 좌표를 쓰고, 바뀐 값과 그대로인 형상 길이(변의 길이·좌표 차이)를 구별해 쓰세요.</p><div class="write"></div><div class="write"></div></div>
+<button id="print" type="button">빈 학습지 A4 인쇄</button></section>
+<section id="assignment"><h2>개인 파일 과제 · 공작물 기준 좌표</h2><a href="#worksheet">판 가 도면·기계 화면·증분 목록 다시 보기</a><form id="answer" data-tool="workcoord" data-task="CNC 1~2차시 · 공작물 기준 좌표 읽기"><div class="identity"><label>반<input name="cls" maxlength="40" required></label><label>번호<input name="num" maxlength="20" required></label><label>이름<input name="student" maxlength="40" required></label></div>
+<label>1주 · 공작물 원점 표시도<textarea name="part1" placeholder="치수 네 개가 시작하는 면, 기준면 두 개, 프로그램 원점이 되는 꼭짓점을 쓰세요." maxlength="600" required></textarea></label>
+<label>2주 · 좌표 기준 비교표<textarea name="part2" placeholder="화면 ㉮·㉯의 기준과 꼭짓점, 그리고 다른 기준으로 바꾼 좌표를 쓰세요." maxlength="600" required></textarea></label>
+<label>3주 · 꼭짓점 좌표표<textarea name="part3" placeholder="P1~P5의 절대좌표와 이웃한 두 점의 좌표 차이를 쓰세요." maxlength="600" required></textarea></label>
+<label>4주 · 두 좌표 표현 비교도<textarea name="part4" placeholder="블록별 끝점, 처음 어긋난 블록, 바르게 고친 블록을 쓰세요." maxlength="700" required></textarea></label>
+<label>5주 · 원점과 좌표표<textarea name="part5" placeholder="원점을 P5로 옮긴 사본의 P1~P5 좌표와, 바뀐 값·그대로인 값을 구별해 쓰세요." maxlength="700" required></textarea></label><button class="primary" type="submit">답안 파일 내려받기</button><p role="status" id="status"></p><p>내려받은 파일을 선생님이 안내한 곳에 제출하세요.</p></form></section><nav class="module-nav screen" aria-label="과목 안 이동"><a href="index.html">← CNC·컴퓨터응용가공 홈(배우기·코드 도감)</a></nav></main><script>'use strict';
+const slides = Array.from(document.querySelectorAll('.slide'));
+const prev = document.querySelector('#prev');
+const next = document.querySelector('#next');
+let current = 0;
+
+function showSlide(index) {
+  current = index;
+  slides.forEach((slide, i) => slide.hidden = i !== index);
+  document.querySelector('#position').textContent = (index + 1) + ' / ' + slides.length;
+  prev.disabled = index === 0;
+  next.disabled = index === slides.length - 1;
+}
+prev.addEventListener('click', () => showSlide(current - 1));
+next.addEventListener('click', () => showSlide(current + 1));
+showSlide(0);
+
+document.querySelectorAll('.quick').forEach(card => {
+  const choices = card.querySelectorAll('button');
+  choices.forEach((button, index) => button.addEventListener('click', () => {
+    for (const choice of choices) choice.disabled = true;
+    const result = card.querySelector('[role=status]');
+    const correct = index === Number(card.dataset.correct);
+    result.textContent = (correct ? '맞았습니다. ' : '다시 살펴보세요. ') + card.dataset.explanation;
+  }));
+});
+document.querySelector('#print').addEventListener('click', () => window.print());
+
+const form = document.querySelector('#answer');
+let previous = '';
+let id = '';
+form.addEventListener('input', event => event.target.setCustomValidity(''));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  for (const field of form.querySelectorAll('[required]')) {
+    if (!field.value.trim()) {
+      field.setCustomValidity('내용을 입력하세요.');
+      field.reportValidity();
+      return;
+    }
+  }
+  const read = key => form.elements.namedItem(key).value.trim();
+  const answers = Array.from(form.querySelectorAll('textarea'), field =>
+    field.labels[0].textContent.trim() + ' · ' + field.value.trim());
+  const payload = {type:'practice-answer-v1', tool:form.dataset.tool, cls:read('cls'), num:read('num'),
+    name:read('student'), task:form.dataset.task, answers};
+  const signature = JSON.stringify(payload);
+  if (previous !== signature) { id = crypto.randomUUID(); previous = signature; }
+  const file = new Blob([JSON.stringify({...payload,id},null,2)], {type:'application/json'});
+  const url = URL.createObjectURL(file);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = [payload.cls,payload.num,payload.name,payload.tool].join('_').replace(/[<>:"/\\|?*]/g,'_') + '.json';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url),30000);
+  document.querySelector('#status').textContent = '답안 파일을 내려받았습니다. 선생님이 안내한 곳에 제출하세요.';
+});</script>
+<script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
+</body></html>
