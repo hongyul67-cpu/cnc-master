@@ -1,0 +1,174 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>프로그램과 모의 공구 경로 대응시키기 · CNC</title><style>:root{--ink:#18303c;--blue:#194d64;--pale:#eaf3f4}*{box-sizing:border-box}body{margin:0;background:#f2f5f5;color:var(--ink);font:16px/1.55 system-ui,"맑은 고딕",sans-serif}main{max-width:870px;margin:auto;padding:1rem}header,section{background:white;margin:.8rem 0;padding:clamp(1rem,4vw,2rem);border:1px solid #c3cfd1;border-radius:10px}header{border-top:5px solid var(--blue)}h1,h2,h3{line-height:1.32;margin:.55rem 0}a{color:var(--blue);font-weight:650}button,nav a{color:var(--blue);font:inherit;font-weight:650;background:white;border:1px solid #9cafb5;border-radius:5px;cursor:pointer;padding:.35rem .75rem}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true]{color:white;background:var(--blue)}nav,.controls,.identity{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.slide{margin:.65rem 0;padding:.75rem 1rem;background:var(--pale);border-left:4px solid var(--blue)}.slide p,.task-row p{margin:.35rem 0}button.primary{color:white;background:var(--blue)}label{display:block;font-weight:650;margin:.7rem 0}.identity label{flex:1 1 75px}input,textarea{width:100%;display:block;font:inherit;padding:.4rem;border:1px solid #74878d;border-radius:4px}textarea{min-height:4.3rem}.write{height:1.9rem;border-bottom:1px solid #92a1a4}.task-row{margin:1rem 0}.paper{display:none}[hidden]{display:none!important}.model{margin:.6rem 0;padding:.45rem .65rem;border:1px solid #b5c5c9}.model p{margin:.25rem 0}.cd,.prog{font-family:Consolas,"D2Coding",monospace}.cd{font-weight:650;white-space:nowrap}.prog{margin:.2rem 0;padding:0;list-style:none;font-size:.92em}.prog li{padding:.05rem .35rem;border-radius:3px}.prog li[aria-current=step]{background:#ffe9b8;font-weight:700}.face{display:flex;gap:.8rem;align-items:flex-start;flex-wrap:wrap}.face>svg{flex:1 1 300px;max-width:390px;height:auto}.face>div{flex:1 1 230px}.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.8fr);gap:1rem;align-items:start}.sim svg{width:100%;height:auto;border:1px solid #c3cfd1;background:#fbfdfd}.readout{font-family:Consolas,"D2Coding",monospace;font-weight:700;background:#14303b;color:#d9f2ff;padding:.35rem .6rem;border-radius:5px}@media(max-width:640px){.sim{grid-template-columns:1fr}}.module-nav{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}
+@page{size:A4 portrait;margin:11mm}@media print{body,main,#worksheet{background:white;color:black;padding:0;margin:0;border:none;max-width:none}main>*:not(#worksheet),#worksheet button,.screen{display:none!important}.paper{display:block}h2{font-size:14pt;margin:0 0 1mm}.model,.task-row{break-inside:avoid}.model{font-size:8.8pt;line-height:1.25;margin:1mm 0;padding:1.4mm 2.5mm}.face{flex-wrap:nowrap}.face>svg{width:82mm;flex:none}.prog{font-size:8.4pt}.task-row{margin:1.2mm 0}.task-row p{font-size:9.4pt;margin:0;line-height:1.3}.task-row b{font-size:10.4pt}.write{height:6mm}p.paper{font-size:10pt;margin:1mm 0}}
+.quick{border-top:1px solid #c4cfd3;padding:.8rem 0}.quick p{margin:.3rem 0}.quick button{margin:.25rem .4rem .25rem 0}.quick [role=status]{color:#234e61;font-weight:650}.practice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:.2rem 1.4rem}</style></head>
+<body><main><header><a href="index.html">CNC·컴퓨터응용가공 홈</a><p>CNC · 집중 수업 3~5차시 · 학기 편성 6~11주</p><h1>프로그램과 모의 공구 경로 대응시키기</h1><p>머시닝센터 프로그램의 블록(한 줄)마다 공구가 어디서 출발해 어디에 닿는지 읽고, 모의 화면에서 한 블록씩 실행해 예상과 대조하세요. 직선과 원호, 위치 이동과 절삭을 나누어 보고, 같은 윤곽을 다른 시작점에서 도는 두 프로그램을 비교합니다.</p><p class="screen">기존 과목 홈 「배우기」의 「보간기능 — G00 · G01 · G02 · G03」 카드와 함께 쓰세요. 이 모의 화면은 공구 반지름 보정과 Z축 높이를 빼고 공구 중심이 윤곽을 따라가도록 단순하게 그립니다.</p><nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#simulator">모의 화면</a><a href="#practice">주차별 연습</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header>
+<section id="slides"><h2>설명 슬라이드</h2><article class="slide"><small>6주 · 1차시</small><h3>블록 번호와 시작점·끝점</h3><p>프로그램의 한 줄을 <b>블록</b>이라 하고, 앞의 N10·N20을 <b>블록 번호</b>(전개 번호)라 합니다. 절대지령(G90)에서 블록에 적힌 X·Y는 「이 블록의 끝점」입니다. 시작점은 바로 앞 블록의 끝점이고, 적지 않은 축은 앞의 값을 그대로 씁니다.</p><p>시범 · 프로그램 B: 공구가 (−10, 0)에 있을 때 <span class="cd">N20 G01 X30.0 F100 ;</span>은 Y를 적지 않았으므로 (−10, 0) → (30, 0)입니다.</p><p><b>Y만 적힌 블록에서 X는 어디서 찾아야 할까요?</b></p></article>
+<article class="slide" hidden><small>7주 · 1차시</small><h3>예상하고, 한 블록 실행해 대조하기</h3><p>실제 기계에서는 처음 실행하는 프로그램을 <b>싱글 블록</b>(한 블록씩 실행)으로 돌려 공구가 예상한 곳으로 가는지 확인합니다. 이 수업의 모의 화면도 「한 블록 실행」 단추로 한 줄씩 움직이고, 위치 표시에 현재 좌표를 보여 줍니다.</p><p>순서: ① 블록을 읽고 끝점을 종이에 먼저 표시 → ② 한 블록 실행 → ③ 위치 표시·궤적과 대조 → ④ 다르면 어느 글자(G·X·Y·R)를 잘못 읽었는지 적기.</p><p><b>예상을 적지 않고 실행부터 하면 무엇을 확인할 수 없게 될까요?</b></p></article>
+<article class="slide" hidden><small>8주 · 1차시</small><h3>직선(G01)과 원호(G02·G03)</h3><p><b>G01</b>은 직선 보간, <b>G02</b>는 시계방향 원호, <b>G03</b>은 반시계방향 원호입니다. 방향은 XY 평면을 +Z 쪽(위)에서 내려다보며 정합니다. 원호 블록의 X·Y는 원호의 끝점, R은 반지름입니다.</p><p>시범 · 프로그램 B: (30, 0)에서 <span class="cd">N30 G02 X40.0 Y-10.0 R10.0 ;</span>은 중심 (30, −10)을 두고 시계방향으로 돌아 (40, −10)에 닿습니다. 직선에서 원호로, 원호에서 직선으로 바뀌는 점이 <b>방향이 바뀌는 지점</b>입니다.</p><p><b>G03 다음 블록을 직선으로 하려면 무엇을 다시 적어야 할까요?</b></p></article>
+<article class="slide" hidden><small>9주 · 1차시</small><h3>위치 이동과 절삭 이동</h3><p><b>G00</b>(급속 위치결정)은 깎지 않고 공구를 옮기는 이동입니다. 아주 빠르므로 공작물에서 떨어진 곳에서만 쓰고, F(이송속도)를 적지 않습니다. <b>G01·G02·G03</b>은 F로 정한 이송속도로 깎으며 움직이므로 지나간 자리에 형상이 남습니다.</p><p>시범 · 프로그램 B의 N10 <span class="cd">G00 X-10.0 Y0 ;</span>은 형상을 남기지 않고, N20의 직선과 N30의 R10 원호는 각각 윗변과 둥근 모서리를 남깁니다.</p><p><b>G00으로 공작물을 가로지르게 쓰면 어떤 사고가 날 수 있을까요?</b></p></article>
+<article class="slide" hidden><small>10주 · 2차시</small><h3>같은 윤곽, 다른 시작점과 방향</h3><p>같은 윤곽도 시작점을 바꾸면 블록 순서가 바뀌고, 도는 방향을 반대로 하면 같은 모서리의 원호가 G02↔G03으로 바뀝니다. 끝점·반지름은 같아도 방향 코드가 달라지는 것입니다.</p><p>두 프로그램을 비교할 때는 「변·모서리를 지나는 순서」와 「각 원호의 방향 코드」를 표로 나란히 적습니다.</p><p><b>시작점을 바꿔도 그대로인 것은 무엇일까요?</b></p></article>
+<article class="slide" hidden><small>11주 · 2차시</small><h3>코드 설명을 경로와 대조해 고치기</h3><p>짝의 코드 설명을 읽고 그대로 경로를 스케치한 뒤 모의 화면과 비교합니다. 다른 곳은 「블록 번호 · 잘못된 설명 · 모의 결과 · 고친 설명」 순서로 적습니다.</p><p>자주 하는 실수: G90에서 X0을 「0만큼 움직인다」로 읽기(실제는 X 좌표 0인 곳으로 이동), G02와 G03의 방향을 바꿔 읽기, 적지 않은 축이 0이 된다고 생각하기.</p><p><b>설명을 고칠 때 모의 화면의 무엇을 근거로 적을까요?</b></p></article><div class="controls"><button id="prev" type="button">이전 장</button><output id="position" aria-live="polite"></output><button id="next" type="button">다음 장</button></div></section>
+<section id="simulator"><h2>모의 화면 · 한 블록씩 실행</h2><p>프로그램을 고르고 「한 블록 실행」을 누르세요. 노란 줄이 방금 실행한 블록이고, 위치 표시는 공작물 좌표입니다. 궤적은 모두 같은 선으로 그려지므로 직선·원호와 위치 이동·절삭은 직접 구별하세요.</p><div class="controls"><button type="button" class="pick" data-prog="ga" aria-pressed="true">프로그램 가</button><button type="button" class="pick" data-prog="na" aria-pressed="false">프로그램 나</button><button type="button" id="step" class="primary">한 블록 실행</button><button type="button" id="reset">처음부터</button></div><div class="sim"><svg id="simsvg" viewBox="0 0 390 310" role="img" aria-label="판 다와 모의 공구 궤적"><path id="grid" fill="none" stroke="#dde6e8" stroke-width="0.6"/><path d="M95 199H225A52 52 0 0 0 277 147V95H95Z" fill="#e3edf0" stroke="#8aa3ab" stroke-width="1.2"/><path id="trace" fill="none" stroke="#c2410c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle id="tool" r="5" fill="#194d64"/></svg><div><p class="readout" id="readout" aria-live="polite"></p><ol class="prog" id="simprog"></ol><p id="simnote" role="status"></p></div></div></section>
+<section id="practice"><h2>주차별 연습</h2><p>학습지의 판 다와 다른 값으로 한 문항씩 풀어 보세요. 한 번 고르면 풀이가 나옵니다.</p><div class="practice-grid"><div class="quick" data-correct="0" data-explanation="G90에서 X30.0은 X 좌표 30인 곳이 끝점입니다. Y는 적지 않았으므로 앞의 0 그대로입니다."><small>6주 · 끝점</small><p><b>G90 상태에서 공구가 (10, 0)에 있다. <span class="cd">X30.0 ;</span>의 끝점은?</b></p><button type="button">(30, 0)</button><button type="button">(40, 0)</button><p role="status"></p></div>
+<div class="quick" data-correct="1" data-explanation="한 블록씩 실행해 예상과 위치 표시를 비교해야 어느 블록에서 달라졌는지 찾을 수 있습니다."><small>7주 · 대조 순서</small><p><b>처음 돌리는 프로그램의 경로를 확인하는 방법으로 알맞은 것은?</b></p><button type="button">끝까지 한 번에 실행하고 완성 형상만 본다</button><button type="button">블록마다 끝점을 예상하고 한 블록씩 실행해 대조한다</button><p role="status"></p></div>
+<div class="quick" data-correct="0" data-explanation="+Z 쪽에서 내려다볼 때 시계방향 원호는 G02입니다. G03은 반시계방향입니다."><small>8주 · 원호 방향</small><p><b>+Z 쪽에서 내려다볼 때 시계방향으로 도는 원호 보간은?</b></p><button type="button">G02</button><button type="button">G03</button><p role="status"></p></div>
+<div class="quick" data-correct="1" data-explanation="G00은 깎지 않고 옮기는 급속 위치결정이라 형상을 남기지 않습니다."><small>9주 · 형상을 남기지 않는 블록</small><p><b>다음 중 형상을 남기지 않는 블록은?</b></p><button type="button"><span class="cd">G01 X30.0 F100 ;</span></button><button type="button"><span class="cd">G00 X-10.0 ;</span></button><p role="status"></p></div>
+<div class="quick" data-correct="0" data-explanation="같은 원호를 반대 방향으로 지나가면 회전 방향이 바뀌므로 G03이 G02가 됩니다. 끝점은 출발했던 점이 됩니다."><small>10주 · 반대 방향</small><p><b>G03으로 깎던 모서리를 반대 방향으로 따라가면 원호 지령은?</b></p><button type="button">G02로 바뀐다</button><button type="button">G03 그대로다</button><p role="status"></p></div>
+<div class="quick" data-correct="1" data-explanation="G90에서 X0은 X 좌표가 0인 곳으로 가라는 뜻입니다. 지금 X가 25라면 왼쪽으로 25 움직입니다."><small>11주 · 설명 고치기</small><p><b>G90, 공구 X25일 때 짝 설명 「X0 : 0만큼 움직이니 제자리」를 바르게 고친 것은?</b></p><button type="button">맞는 설명이다</button><button type="button">X 좌표 0인 곳으로, 왼쪽으로 25 움직인다</button><p role="status"></p></div></div></section>
+<section id="worksheet"><h2>프로그램과 공구 경로 학습지</h2><p class="paper">CNC 3~5차시 · 6~11주　반 ______　번호 ______　이름 ____________</p><div class="model"><div class="face"><svg viewBox="0 0 390 310" role="img" aria-labelledby="wtitle wdesc"><title id="wtitle">판 다 도면과 두 출발점 (격자 한 칸 10 mm)</title><desc id="wdesc">가로 70, 세로 40인 판 다. 오른쪽 아래 모서리가 R20으로 둥글다. 원점은 왼쪽 아래 모서리. 프로그램 가의 출발 위치는 (−20, −30), 프로그램 나의 출발 위치는 (100, 60).</desc><defs><marker id="ar" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#1d4350"/></marker></defs><path class="gridlines" fill="none" stroke="#d3dde0" stroke-width="0.6" d="M43 43V277M69 43V277M95 43V277M121 43V277M147 43V277M173 43V277M199 43V277M225 43V277M251 43V277M277 43V277M303 43V277M329 43V277M355 43V277M43 43H355M43 69H355M43 95H355M43 121H355M43 147H355M43 173H355M43 199H355M43 225H355M43 251H355M43 277H355"/><path d="M95 199H225A52 52 0 0 0 277 147V95H95Z" fill="#eef4f5" stroke="#1d4350" stroke-width="2.4"/><g fill="none" stroke="#1d4350" stroke-width="0.8"><path d="M95 203V238M277 151V238M91 199H58M91 95H58M262 184L296 214"/><path d="M95 232H277M64 199V95" marker-start="url(#ar)" marker-end="url(#ar)"/></g><g fill="#153546" font-size="12" text-anchor="middle"><text x="186" y="228">70</text><text x="54" y="150">40</text><text x="312" y="222">R20</text></g><g fill="#9a3b10" font-size="11" font-weight="700"><circle cx="95" cy="199" r="3.5"/><text x="100" y="190">⊕ 원점</text><circle cx="43" cy="277" r="3.5"/><text x="50" y="290">가 출발 (−20, −30)</text><circle cx="355" cy="43" r="3.5"/><text x="350" y="32" text-anchor="end">나 출발 (100, 60)</text></g></svg>
+<div><p><b>프로그램 가</b></p><ol class="prog"><li>N10 G90 G54 G00 X0 Y-15.0 ;</li><li>N20 G01 Y0 F120 ;</li><li>N30 X50.0 ;</li><li>N40 G03 X70.0 Y20.0 R20.0 ;</li><li>N50 G01 Y40.0 ;</li><li>N60 X0 ;</li><li>N70 Y0 ;</li><li>N80 G00 X-15.0 ;</li></ol><p><b>프로그램 나</b></p><ol class="prog"><li>N10 G90 G54 G00 X85.0 Y40.0 ;</li><li>N20 G01 X70.0 F120 ;</li><li>N30 Y20.0 ;</li><li>N40 G02 X50.0 Y0 R20.0 ;</li><li>N50 G01 X0 ;</li><li>N60 Y40.0 ;</li><li>N70 X70.0 ;</li><li>N80 G00 X85.0 ;</li></ol><p><b>짝의 코드 설명(프로그램 가)</b>　「N40 : 시계 방향으로 반지름 20만큼 둥글게 돈다.」 「N60 : X0이니 0만큼 움직여 제자리에 있다.」</p></div></div></div>
+<div class="task-row"><b>6주 · 구간별 이동표</b><p>프로그램 가의 N10~N80마다 시작점과 끝점을 (X, Y)로 쓰세요. 적지 않은 축은 앞 블록의 값을 씁니다.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>7주 · 첫 구간 예측도</b><p>N10·N20의 경로를 도면에 먼저 그리고, 모의 화면에서 한 블록씩 실행해 위치 표시와 대조한 결과와 다르게 읽었던 글자를 쓰세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>8주 · 직선·원호 구간도</b><p>프로그램 가의 직선 구간과 원호 구간을 서로 다른 색으로 칠하고, 방향이 바뀌는 지점의 좌표와 N40이 G03인 근거를 쓰세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>9주 · 경로별 형상 메모</b><p>프로그램 가에서 위치 이동 블록과 절삭 블록을 나누고, 절삭 블록마다 판 다의 어느 변·모서리를 남기는지 쓰세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>10주 · 시작점별 궤적 대조표</b><p>가와 나가 판 다의 변·모서리를 지나는 순서를 나란히 쓰고, 같은 R20 모서리가 G03과 G02로 다른 까닭을 쓰세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>11주 · 경로 스케치와 코드 설명</b><p>짝의 설명 두 문장대로 경로를 스케치해 모의 결과와 비교하고, 블록 번호·잘못된 설명·모의 결과·고친 설명 순서로 쓰세요.</p><div class="write"></div><div class="write"></div></div>
+<button id="print" type="button">빈 학습지 A4 인쇄</button></section>
+<section id="assignment"><h2>개인 파일 과제 · 프로그램과 공구 경로</h2><a href="#worksheet">판 다 도면·프로그램 가·나 다시 보기</a> <a href="#simulator">모의 화면 열기</a><form id="answer" data-tool="pathtrace" data-task="CNC 3~5차시 · 프로그램과 모의 공구 경로 대응시키기"><div class="identity"><label>반<input name="cls" maxlength="40" required></label><label>번호<input name="num" maxlength="20" required></label><label>이름<input name="student" maxlength="40" required></label></div>
+<label>6주 · 구간별 이동표<textarea name="part1" placeholder="프로그램 가 N10~N80의 시작점 → 끝점을 쓰세요." maxlength="700" required></textarea></label>
+<label>7주 · 첫 구간 예측도<textarea name="part2" placeholder="N10·N20의 예상과 모의 화면 위치 표시를 대조한 결과, 다르게 읽었던 글자를 쓰세요." maxlength="600" required></textarea></label>
+<label>8주 · 직선·원호 구간도<textarea name="part3" placeholder="직선 구간과 원호 구간, 방향이 바뀌는 지점 좌표, N40이 G03인 근거를 쓰세요." maxlength="600" required></textarea></label>
+<label>9주 · 경로별 형상 메모<textarea name="part4" placeholder="위치 이동 블록과 절삭 블록을 나누고, 절삭 블록마다 남기는 변·모서리를 쓰세요." maxlength="600" required></textarea></label>
+<label>10주 · 시작점별 궤적 대조표<textarea name="part5" placeholder="가와 나가 변·모서리를 지나는 순서와, R20 모서리가 G03·G02로 다른 까닭을 쓰세요." maxlength="600" required></textarea></label>
+<label>11주 · 경로 스케치와 코드 설명<textarea name="part6" placeholder="짝 설명 두 문장을 블록 번호·잘못된 설명·모의 결과·고친 설명 순서로 고쳐 쓰세요." maxlength="700" required></textarea></label><button class="primary" type="submit">답안 파일 내려받기</button><p role="status" id="status"></p><p>내려받은 파일을 선생님이 안내한 곳에 제출하세요.</p></form></section><nav class="module-nav screen" aria-label="과목 안 이동"><a href="index.html">← CNC·컴퓨터응용가공 홈(배우기·코드 도감)</a> <a href="work-coord.html">← 1~2차시 · 공작물 기준 좌표 읽기</a></nav></main><script>'use strict';
+const slides = Array.from(document.querySelectorAll('.slide'));
+const prev = document.querySelector('#prev');
+const next = document.querySelector('#next');
+let current = 0;
+
+function showSlide(index) {
+  current = index;
+  slides.forEach((slide, i) => slide.hidden = i !== index);
+  document.querySelector('#position').textContent = (index + 1) + ' / ' + slides.length;
+  prev.disabled = index === 0;
+  next.disabled = index === slides.length - 1;
+}
+prev.addEventListener('click', () => showSlide(current - 1));
+next.addEventListener('click', () => showSlide(current + 1));
+showSlide(0);
+
+/* 모의 화면: 공작물 좌표 → 그림 좌표 (격자 한 칸 10 mm = 26) */
+const sx = x => 30 + (x + 25) * 2.6;
+const sy = y => 290 - (y + 35) * 2.6;
+const PROGRAMS = {
+  ga: {start:[-20,-30], blocks:[
+    ['N10 G90 G54 G00 X0 Y-15.0 ;', 'line', [0,-15]],
+    ['N20 G01 Y0 F120 ;', 'line', [0,0]],
+    ['N30 X50.0 ;', 'line', [50,0]],
+    ['N40 G03 X70.0 Y20.0 R20.0 ;', 'arc', [70,20], 20, 0],
+    ['N50 G01 Y40.0 ;', 'line', [70,40]],
+    ['N60 X0 ;', 'line', [0,40]],
+    ['N70 Y0 ;', 'line', [0,0]],
+    ['N80 G00 X-15.0 ;', 'line', [-15,0]]]},
+  na: {start:[100,60], blocks:[
+    ['N10 G90 G54 G00 X85.0 Y40.0 ;', 'line', [85,40]],
+    ['N20 G01 X70.0 F120 ;', 'line', [70,40]],
+    ['N30 Y20.0 ;', 'line', [70,20]],
+    ['N40 G02 X50.0 Y0 R20.0 ;', 'arc', [50,0], 20, 1],
+    ['N50 G01 X0 ;', 'line', [0,0]],
+    ['N60 Y40.0 ;', 'line', [0,40]],
+    ['N70 X70.0 ;', 'line', [70,40]],
+    ['N80 G00 X85.0 ;', 'line', [85,40]]]}
+};
+let grid = '';
+for (let x = -20; x <= 100; x += 10) grid += 'M' + sx(x) + ' ' + sy(60) + 'V' + sy(-30);
+for (let y = -30; y <= 60; y += 10) grid += 'M' + sx(-20) + ' ' + sy(y) + 'H' + sx(100);
+document.querySelector('#grid').setAttribute('d', grid);
+const trace = document.querySelector('#trace');
+const tool = document.querySelector('#tool');
+const list = document.querySelector('#simprog');
+const readout = document.querySelector('#readout');
+const note = document.querySelector('#simnote');
+const stepButton = document.querySelector('#step');
+let program = 'ga';
+let done = 0;
+let d = '';
+const fmt = v => v.toFixed(3);
+function place(p) {
+  tool.setAttribute('cx', sx(p[0]));
+  tool.setAttribute('cy', sy(p[1]));
+  readout.textContent = '위치 X' + fmt(p[0]) + '  Y' + fmt(p[1]);
+}
+function resetSim() {
+  const prog = PROGRAMS[program];
+  done = 0;
+  d = 'M' + sx(prog.start[0]) + ' ' + sy(prog.start[1]);
+  trace.setAttribute('d', '');
+  list.innerHTML = '';
+  for (const block of prog.blocks) {
+    const li = document.createElement('li');
+    li.textContent = block[0];
+    list.append(li);
+  }
+  place(prog.start);
+  stepButton.disabled = false;
+  note.textContent = '출발 위치입니다. 첫 블록의 끝점을 먼저 예상해 적으세요.';
+}
+stepButton.addEventListener('click', () => {
+  const prog = PROGRAMS[program];
+  const block = prog.blocks[done];
+  const end = block[2];
+  if (block[1] === 'arc') d += 'A' + block[3] * 2.6 + ' ' + block[3] * 2.6 + ' 0 0 ' + block[4] + ' ' + sx(end[0]) + ' ' + sy(end[1]);
+  else d += 'L' + sx(end[0]) + ' ' + sy(end[1]);
+  trace.setAttribute('d', d);
+  list.querySelectorAll('li').forEach((li, i) => li.toggleAttribute('aria-current', false));
+  list.children[done].setAttribute('aria-current', 'step');
+  place(end);
+  done += 1;
+  if (done === prog.blocks.length) {
+    stepButton.disabled = true;
+    note.textContent = '마지막 블록까지 실행했습니다. 「처음부터」로 다시 볼 수 있습니다.';
+  } else note.textContent = (done) + '번째 블록을 실행했습니다. 예상과 위치 표시를 대조하세요.';
+});
+document.querySelector('#reset').addEventListener('click', resetSim);
+document.querySelectorAll('.pick').forEach(button => button.addEventListener('click', () => {
+  program = button.dataset.prog;
+  document.querySelectorAll('.pick').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+  resetSim();
+}));
+resetSim();
+
+document.querySelectorAll('.quick').forEach(card => {
+  const choices = card.querySelectorAll('button');
+  choices.forEach((button, index) => button.addEventListener('click', () => {
+    for (const choice of choices) choice.disabled = true;
+    const result = card.querySelector('[role=status]');
+    const correct = index === Number(card.dataset.correct);
+    result.textContent = (correct ? '맞았습니다. ' : '다시 살펴보세요. ') + card.dataset.explanation;
+  }));
+});
+document.querySelector('#print').addEventListener('click', () => window.print());
+
+const form = document.querySelector('#answer');
+let previous = '';
+let id = '';
+form.addEventListener('input', event => event.target.setCustomValidity(''));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  for (const field of form.querySelectorAll('[required]')) {
+    if (!field.value.trim()) {
+      field.setCustomValidity('내용을 입력하세요.');
+      field.reportValidity();
+      return;
+    }
+  }
+  const read = key => form.elements.namedItem(key).value.trim();
+  const answers = Array.from(form.querySelectorAll('textarea'), field =>
+    field.labels[0].textContent.trim() + ' · ' + field.value.trim());
+  const payload = {type:'practice-answer-v1', tool:form.dataset.tool, cls:read('cls'), num:read('num'),
+    name:read('student'), task:form.dataset.task, answers};
+  const signature = JSON.stringify(payload);
+  if (previous !== signature) { id = crypto.randomUUID(); previous = signature; }
+  const file = new Blob([JSON.stringify({...payload,id},null,2)], {type:'application/json'});
+  const url = URL.createObjectURL(file);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = [payload.cls,payload.num,payload.name,payload.tool].join('_').replace(/[<>:"/\\|?*]/g,'_') + '.json';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url),30000);
+  document.querySelector('#status').textContent = '답안 파일을 내려받았습니다. 선생님이 안내한 곳에 제출하세요.';
+});</script>
+<script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
+</body></html>
