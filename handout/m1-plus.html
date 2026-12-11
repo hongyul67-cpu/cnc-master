@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>모듈 1 보충지 · 공작물 좌표 읽기 · 컴퓨터 수치제어 가공</title>
+<link rel="stylesheet" href="https://hongyul67-cpu.github.io/links/handout.css">
+<style>.hd .hd-page>.hd-foot{margin-top:auto}.hd .hd-page>section.hd-q:last-of-type{margin-bottom:3mm}.hd td.l{text-align:left}.hd .hd-ex table{margin-bottom:.5mm}.hd .hd-two{align-items:start}.hd td.tall{height:13mm}.hd .hd-ex td,.hd .hd-ex th{background:#fff}.hd table{border-collapse:separate;border-spacing:0;border-top:.3mm solid #555;border-left:.3mm solid #555}.hd th,.hd td{border-width:0 .3mm .3mm 0}</style></head>
+<body class="hd">
+<nav class="hd-bar" aria-label="유인물 이동"><a href="w01.html">1주 유인물</a><a href="https://hongyul67-cpu.github.io/links-master/semester/cnc.html#w1">17주 작업표</a><a href="../work-coord.html#practice">시범·연습</a><a href="../work-coord.html#assignment">파일 과제</a><a href="../index.html">과목 홈</a><button type="button" onclick="print()">A4 인쇄</button></nav>
+<article class="hd-page">
+<header class="hd-head"><p class="hd-course">컴퓨터 수치제어 가공 · 모듈 1 보충지 · 앞 · 쉬운 단계 · 1~5주</p>
+<h1>공작물 좌표 읽기 — 앞 · 쉬운 단계</h1><p class="hd-who">반<span></span>번호<span></span>이름<span class="name"></span></p></header>
+<p class="hd-link"><b>언제 쓰나</b> 1~5주 유인물에서 막힌 학생 — 원점에서 칸을 세어 좌표 쓰기부터<br><b>쓰는 내용</b> 좌표 = (원점에서 오른쪽으로 간 거리, 위로 간 거리) · 이웃 두 점의 차이 = 뒤 점 − 앞 점</p>
+<section class="hd-ref" aria-label="받는 자료"><p class="hd-cap">받는 자료 · 격자 위 판 하(수업용 가상, 단위 mm)</p>
+<figure style="width:172mm;max-width:100%;margin:.5mm auto"><svg viewBox="0 0 700 178" role="img" aria-label="격자 위 판 하(가로 50, 세로 30). 왼쪽 아래 P1이 원점, 오른쪽 아래 P2, 오른쪽 위 P3, 왼쪽 위 P4. 오른쪽에 좌표 읽는 순서." font-size="14.5"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker><marker id="d" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1.5L10 5L0 8.5z" fill="#111"/></marker></defs><path d="M90 150V20M116 150V20M142 150V20M168 150V20M194 150V20M220 150V20M246 150V20M272 150V20M90 150H272M90 124H272M90 98H272M90 72H272M90 46H272M90 20H272" fill="none" stroke="#c9d3d8" stroke-width="0.8"/>
+<path d="M90 150L220 150L220 72L90 72Z" fill="#eef2f4" stroke="#1d3c48" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="90" cy="150" r="7" fill="#fff" stroke="#9a3b10" stroke-width="2"/><path d="M83 150H97M90 143V157" stroke="#9a3b10" stroke-width="2"/>
+<circle cx="220" cy="150" r="3.6" fill="#1d3c48"/><text x="228" y="142" text-anchor="start" fill="#9a3b10" font-weight="700">P2</text>
+<circle cx="220" cy="72" r="3.6" fill="#1d3c48"/><text x="228" y="64" text-anchor="start" fill="#9a3b10" font-weight="700">P3</text>
+<circle cx="90" cy="72" r="3.6" fill="#1d3c48"/><text x="98" y="64" text-anchor="start" fill="#9a3b10" font-weight="700">P4</text>
+<text x="82" y="155" text-anchor="end" fill="#111">P1 ⊕</text>
+<path d="M90 163L272 163" stroke="#111" stroke-width="1.4" fill="none" marker-end="url(#a)"/>
+<text x="276" y="168" text-anchor="start" fill="#111">+X</text>
+<path d="M77 150L77 20" stroke="#111" stroke-width="1.4" fill="none" marker-end="url(#a)"/>
+<text x="77" y="14" text-anchor="middle" fill="#111">+Y</text>
+<text x="420" y="30" text-anchor="start" fill="#111" font-weight="700">읽는 순서</text>
+<text x="420" y="54" text-anchor="start" fill="#111">① 원점 ⊕에서 오른쪽으로 몇 칸 → X</text>
+<text x="420" y="78" text-anchor="start" fill="#111">② 원점에서 위로 몇 칸 → Y</text>
+<text x="420" y="102" text-anchor="start" fill="#111">③ (X, Y) 순서로 쓰기</text>
+<text x="420" y="132" text-anchor="start" fill="#111">격자 한 칸 = 10 mm</text></svg></figure></section>
+<section class="hd-q"><h2><span class="hd-n">1</span>좌표는 (X, Y) 순서로 쓰고, X는 원점에서 (오른쪽 / 위쪽)으로 간 거리입니다. 원점의 좌표는 (　　　)입니다. <em class="hd-kind">빈칸</em></h2>
+</section>
+<section class="hd-q hd-ex"><h2><span class="hd-n">2</span>예제 — P2의 좌표와 P1 → P2 차이 <em class="hd-kind">풀이를 다 보여 줌</em></h2>
+<table><colgroup><col style="width:10%"><col style="width:18%"><col style="width:16%"><col style="width:18%"><col style="width:38%"></colgroup><thead><tr><th class="c">점</th><th class="c">오른쪽으로</th><th class="c">위로</th><th class="c">좌표</th><th class="c">앞 점에서 차이</th></tr></thead><tbody><tr><td class="c">P2</td><td class="c">5칸 = 50</td><td class="c">0칸 = 0</td><td class="c">(50, 0)</td><td class="c">(50, 0) − (0, 0) = (50, 0)</td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">3</span>P3, P4를 예제처럼 쓰세요. <em class="hd-kind">따라 풀기</em></h2>
+<table><colgroup><col style="width:10%"><col style="width:18%"><col style="width:16%"><col style="width:18%"><col style="width:38%"></colgroup><thead><tr><th class="c">점</th><th class="c">오른쪽으로</th><th class="c">위로</th><th class="c">좌표</th><th class="c">앞 점에서 차이</th></tr></thead><tbody><tr><td class="c">P3</td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr><tr><td class="c">P4</td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">4</span>판 하 둘레를 P1 → P2 → P3 → P4 → P1로 도는 G91 목록을 쓰세요. <em class="hd-kind">따라 풀기</em></h2>
+<table><thead><tr><th class="c">P1→P2</th><th class="c">P2→P3</th><th class="c">P3→P4</th><th class="c">P4→P1</th></tr></thead><tbody><tr><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">5</span>그림에서 좌표가 (0, 30)인 점에 ○, X가 50인 점 모두에 △ 하세요. <em class="hd-kind">표시</em></h2>
+</section>
+<section class="hd-q"><h2><span class="hd-n">6</span>원점을 P2(오른쪽 아래)로 옮기면 P1~P4의 좌표는 어떻게 되나요? 판의 가로 길이는 바뀌나요? <em class="hd-kind">혼자 풀기</em></h2>
+<table><thead><tr><th class="c">P1</th><th class="c">P2</th><th class="c">P3</th><th class="c">P4</th></tr></thead><tbody><tr><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table><div class="hd-lines"><i></i><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">7</span>맞으면 ○, 틀리면 × 하세요. <em class="hd-kind">확인</em></h2>
+<p><span style="display:inline-block;margin-right:6mm">(　　) 원점을 옮기면 판의 가로 길이도 바뀐다.</span> <span style="display:inline-block;margin-right:6mm">(　　) 차이 넷을 더하면 (0, 0)이 된다.</span></p></section>
+<div style="height:3mm;flex:none"></div><footer class="hd-foot"><p><b>파일 과제</b> 막힌 칸을 여기서 풀어 본 뒤 원래 주의 유인물로 돌아갑니다. 3주 「꼭짓점 좌표표」, 5주 「원점과 좌표표」가 같은 꼴입니다.</p></footer>
+</article>
+<article class="hd-page">
+<header class="hd-head"><p class="hd-course">컴퓨터 수치제어 가공 · 모듈 1 보충지 · 뒤 · 심화 · 1~5주</p>
+<h1>공작물 좌표 읽기 — 뒤 · 심화</h1><p class="hd-who">반<span></span>번호<span></span>이름<span class="name"></span></p></header>
+<p class="hd-link"><b>언제 쓰나</b> 5주를 끝낸 학생 · 원점 옮기기, 증분 검산, 기계 좌표<br><b>쓰는 내용</b> 새 좌표 = 옛 좌표 − 새 원점의 옛 좌표 · 기계 좌표 = 공작물 좌표 + G54 원점의 기계 좌표</p>
+<section class="hd-ref" aria-label="받는 자료"><p class="hd-cap">받는 자료 · 격자 위 판 거(Q1이 원점, 단위 mm)와 기록</p>
+<figure style="width:172mm;max-width:100%;margin:.5mm auto"><svg viewBox="0 0 700 180" role="img" aria-label="격자 위 판 거: Q1(0,0) Q2 오른쪽 아래, Q3 오른쪽 가운데, Q4 위쪽 비스듬한 변 끝, Q5 왼쪽 위. 가운데 점 M. 오른쪽에 G54 원점의 기계 좌표와 증분 목록 다섯 블록." font-size="14.5"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker><marker id="d" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1.5L10 5L0 8.5z" fill="#111"/></marker></defs><path d="M80 150V20M106 150V20M132 150V20M158 150V20M184 150V20M210 150V20M236 150V20M262 150V20M80 150H262M80 124H262M80 98H262M80 72H262M80 46H262M80 20H262" fill="none" stroke="#c9d3d8" stroke-width="0.8"/>
+<path d="M80 150L236 150L236 98L184 46L80 46Z" fill="#eef2f4" stroke="#1d3c48" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="80" cy="150" r="7" fill="#fff" stroke="#9a3b10" stroke-width="2"/><path d="M73 150H87M80 143V157" stroke="#9a3b10" stroke-width="2"/>
+<circle cx="80" cy="150" r="3.6" fill="#1d3c48"/><text x="72" y="168" text-anchor="end" fill="#9a3b10" font-weight="700">Q1</text>
+<circle cx="236" cy="150" r="3.6" fill="#1d3c48"/><text x="244" y="168" text-anchor="start" fill="#9a3b10" font-weight="700">Q2</text>
+<circle cx="236" cy="98" r="3.6" fill="#1d3c48"/><text x="244" y="90" text-anchor="start" fill="#9a3b10" font-weight="700">Q3</text>
+<circle cx="184" cy="46" r="3.6" fill="#1d3c48"/><text x="192" y="38" text-anchor="start" fill="#9a3b10" font-weight="700">Q4</text>
+<circle cx="80" cy="46" r="3.6" fill="#1d3c48"/><text x="72" y="38" text-anchor="end" fill="#9a3b10" font-weight="700">Q5</text>
+<circle cx="158" cy="98" r="4" fill="#fff" stroke="#9a3b10" stroke-width="2"/>
+<text x="158" y="118" text-anchor="middle" fill="#111">M(가운데)</text>
+<text x="390" y="28" text-anchor="start" fill="#111" font-weight="700">G54 원점 = 기계 좌표 (−300, −200)</text>
+<text x="390" y="54" text-anchor="start" fill="#111" font-weight="700">증분 목록(11번)</text>
+<text x="390" y="76" font-family="Consolas,monospace" font-size="14" fill="#111">G91 X60.0 ;</text>
+<text x="390" y="94" font-family="Consolas,monospace" font-size="14" fill="#111">Y20.0 ;</text>
+<text x="390" y="112" font-family="Consolas,monospace" font-size="14" fill="#111">X-20.0 Y-20.0 ;</text>
+<text x="390" y="130" font-family="Consolas,monospace" font-size="14" fill="#111">X-40.0 ;</text>
+<text x="390" y="148" font-family="Consolas,monospace" font-size="14" fill="#111">Y-40.0 ;</text></svg></figure></section>
+<section class="hd-q"><h2><span class="hd-n">8</span>원점을 가운데 M(30, 20)으로 옮긴 Q1~Q5 좌표를 쓰세요. <em class="hd-kind">심화</em></h2>
+<table><thead><tr><th class="c">Q1</th><th class="c">Q2</th><th class="c">Q3</th><th class="c">Q4</th><th class="c">Q5</th></tr></thead><tbody><tr><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">9</span>판 거 둘레(Q1 → … → Q5 → Q1)의 G91 목록을 쓰고, 차이를 모두 더해 검산하세요. <em class="hd-kind">심화</em></h2>
+<table><thead><tr><th class="c">Q1→Q2</th><th class="c">Q2→Q3</th><th class="c">Q3→Q4</th><th class="c">Q4→Q5</th><th class="c">Q5→Q1</th><th class="c">합</th></tr></thead><tbody><tr><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table><div class="hd-lines"><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">10</span>G54 원점이 기계 좌표 (−300, −200)일 때 Q4와 Q3의 기계 좌표를 식과 함께 쓰세요. <em class="hd-kind">심화</em></h2>
+<div class="hd-lines"><i></i><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">11</span>오른쪽 증분 목록으로 판 거를 돌려 했습니다. 블록마다 끝점을 구해 처음 어긋난 블록과 바른 블록을 쓰세요. <em class="hd-kind">심화</em></h2>
+<table><colgroup><col style="width:15%"><col style="width:17%"><col style="width:17%"><col style="width:17%"><col style="width:17%"><col style="width:17%"></colgroup><thead><tr><th class="c">블록</th><th class="c">1</th><th class="c">2</th><th class="c">3</th><th class="c">4</th><th class="c">5</th></tr></thead><tbody><tr><th class="c">끝점</th><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table><div class="hd-lines"><i></i><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">12</span>Q1에서 출발해 판 거 둘레를 도는 G90 절대 목록(블록 다섯)을 쓰세요. <em class="hd-kind">심화</em></h2>
+<table><thead><tr><th class="c">1</th><th class="c">2</th><th class="c">3</th><th class="c">4</th><th class="c">5</th></tr></thead><tbody><tr><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table></section>
+<div style="height:3mm;flex:none"></div><footer class="hd-foot"><p><b>파일 과제</b> 심화 답은 제출하지 않지만, 5주 과제 「원점과 좌표표」에서 원점을 옮긴 사본을 검산할 때 씁니다.</p></footer>
+</article>
+</body></html>

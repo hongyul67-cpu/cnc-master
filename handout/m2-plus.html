@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>모듈 2 보충지 · 프로그램과 공구 경로 · 컴퓨터 수치제어 가공</title>
+<link rel="stylesheet" href="https://hongyul67-cpu.github.io/links/handout.css">
+<style>.hd .hd-page>.hd-foot{margin-top:auto}.hd .hd-page>section.hd-q:last-of-type{margin-bottom:3mm}.hd td.l{text-align:left}.hd .hd-ex table{margin-bottom:.5mm}.hd .hd-two{align-items:start}.hd td.tall{height:13mm}.hd .hd-ex td,.hd .hd-ex th{background:#fff}.hd table{border-collapse:separate;border-spacing:0;border-top:.3mm solid #555;border-left:.3mm solid #555}.hd th,.hd td{border-width:0 .3mm .3mm 0}</style></head>
+<body class="hd">
+<nav class="hd-bar" aria-label="유인물 이동"><a href="w06.html">6주 유인물</a><a href="https://hongyul67-cpu.github.io/links-master/semester/cnc.html#w6">17주 작업표</a><a href="../path-trace.html#practice">시범·연습</a><a href="../path-trace.html#assignment">파일 과제</a><a href="../index.html">과목 홈</a><button type="button" onclick="print()">A4 인쇄</button></nav>
+<article class="hd-page">
+<header class="hd-head"><p class="hd-course">컴퓨터 수치제어 가공 · 모듈 2 보충지 · 앞 · 쉬운 단계 · 6~11주</p>
+<h1>프로그램과 공구 경로 — 앞 · 쉬운 단계</h1><p class="hd-who">반<span></span>번호<span></span>이름<span class="name"></span></p></header>
+<p class="hd-link"><b>언제 쓰나</b> 6~11주 유인물에서 막힌 학생 — 블록마다 끝점과 이동 종류 한 줄씩<br><b>쓰는 내용</b> 적지 않은 축 = 앞 블록 값 · G00 깎지 않고 빠르게 · G01 곧게 깎음 · G02 시계 · G03 반시계(위에서 봄)</p>
+<section class="hd-ref" aria-label="받는 자료"><p class="hd-cap">받는 자료 · 판 너와 프로그램 너(수업용 가상, 단위 mm)</p>
+<figure style="width:172mm;max-width:100%;margin:.5mm auto"><svg viewBox="0 0 700 182" role="img" aria-label="왼쪽: 판 너(가로 40, 세로 40, 오른쪽 위 R10)와 출발점 S. 가운데: 프로그램 너 일곱 블록. 오른쪽: 위에서 본 G02 시계 방향, G03 반시계 방향 화살표." font-size="14.5"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker><marker id="d" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1.5L10 5L0 8.5z" fill="#111"/></marker></defs><path d="M75 146L175 146L175 71A25 25 0 0 0 150 46L75 46L75 146" fill="#eef2f4" stroke="#1d3c48" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="75" cy="146" r="7" fill="#fff" stroke="#9a3b10" stroke-width="2"/><path d="M68 146H82M75 139V153" stroke="#9a3b10" stroke-width="2"/>
+<circle cx="25" cy="171" r="3.6" fill="#1d3c48"/><text x="19" y="175" text-anchor="end" fill="#9a3b10" font-weight="700">S</text>
+<text x="125" y="101" text-anchor="middle" fill="#111" font-weight="700">판 너</text>
+<path d="M75 149V172M175 149V172" stroke="#333" stroke-width="0.9"/><path d="M75 166H175" stroke="#111" stroke-width="1" marker-start="url(#d)" marker-end="url(#d)"/><text x="125" y="161" text-anchor="middle" fill="#111">40</text>
+<text x="165" y="40" text-anchor="middle" fill="#111">R10</text>
+<text x="215" y="22" text-anchor="start" fill="#111" font-weight="700">프로그램 너(출발 S (−20, −10))</text>
+<text x="215" y="44" font-family="Consolas,monospace" font-size="14" fill="#111">N10 G90 G54 G00 X-10.0 Y0 ;</text>
+<text x="215" y="62" font-family="Consolas,monospace" font-size="14" fill="#111">N20 G01 X40.0 F100 ;</text>
+<text x="215" y="80" font-family="Consolas,monospace" font-size="14" fill="#111">N30 Y30.0 ;</text>
+<text x="215" y="98" font-family="Consolas,monospace" font-size="14" fill="#111">N40 G03 X30.0 Y40.0 R10.0 ;</text>
+<text x="215" y="116" font-family="Consolas,monospace" font-size="14" fill="#111">N50 G01 X0 ;</text>
+<text x="215" y="134" font-family="Consolas,monospace" font-size="14" fill="#111">N60 Y0 ;</text>
+<text x="215" y="152" font-family="Consolas,monospace" font-size="14" fill="#111">N70 G00 X-10.0 ;</text>
+<text x="530" y="30" text-anchor="middle" fill="#111" font-weight="700">G02</text>
+<path d="M500 90A30 30 0 0 1 560 90" fill="none" stroke="#9a3b10" stroke-width="2.4" marker-end="url(#a)"/>
+<text x="530" y="112" text-anchor="middle" fill="#111">시계</text>
+<text x="640" y="30" text-anchor="middle" fill="#111" font-weight="700">G03</text>
+<path d="M670 90A30 30 0 0 0 610 90" fill="none" stroke="#9a3b10" stroke-width="2.4" marker-end="url(#a)"/>
+<text x="640" y="112" text-anchor="middle" fill="#111">반시계</text>
+<text x="585" y="140" text-anchor="middle" fill="#111">위(+Z)에서 내려다본 방향</text></svg></figure></section>
+<section class="hd-q"><h2><span class="hd-n">1</span>블록에 적지 않은 축은 (앞 블록의 값 / 0)을 쓰고, G00은 (깎으며 / 깎지 않고) 빠르게 움직입니다. <em class="hd-kind">빈칸</em></h2>
+</section>
+<section class="hd-q hd-ex"><h2><span class="hd-n">2</span>예제 — 프로그램 너 N10~N30의 끝점과 이동 종류 <em class="hd-kind">풀이를 다 보여 줌</em></h2>
+<table><colgroup><col style="width:14%"><col style="width:24%"><col style="width:24%"><col style="width:38%"></colgroup><thead><tr><th class="c">블록</th><th class="c">N10</th><th class="c">N20</th><th class="c">N30</th></tr></thead><tbody><tr><th class="c">끝점</th><td class="c">(−10, 0)</td><td class="c">(40, 0)</td><td class="c">(40, 30) ← X는 앞 값 40</td></tr><tr><th class="c">종류</th><td class="c">위치 이동(G00)</td><td class="c">직선 절삭(G01)</td><td class="c">직선 절삭(G01)</td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">3</span>N40~N70을 예제처럼 쓰세요. <em class="hd-kind">따라 풀기</em></h2>
+<table><colgroup><col style="width:16%"><col style="width:21%"><col style="width:21%"><col style="width:21%"><col style="width:21%"></colgroup><thead><tr><th class="c">블록</th><th class="c">N40</th><th class="c">N50</th><th class="c">N60</th><th class="c">N70</th></tr></thead><tbody><tr><th class="c">끝점</th><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr><tr><th class="c">종류</th><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">4</span>프로그램 너에서 원호 블록에 ○, 깎지 않는 블록에 △ 하세요. <em class="hd-kind">표시</em></h2>
+</section>
+<section class="hd-q"><h2><span class="hd-n">5</span>N40은 중심 (30, 30) 둘레를 (40, 30)에서 (30, 40)으로 돕니다. 위에서 보면 (시계 / 반시계) 방향이라 G(　　)입니다. <em class="hd-kind">따라 풀기</em></h2>
+</section>
+<section class="hd-q"><h2><span class="hd-n">6</span>N50의 시작점과 끝점, 판의 어느 변을 깎는지 쓰고, N60이 X를 적지 않아도 되는 까닭을 쓰세요. <em class="hd-kind">혼자 풀기</em></h2>
+<table><thead><tr><th class="c">시작점</th><th class="c">끝점</th><th class="c">깎는 변</th></tr></thead><tbody><tr><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table><div class="hd-lines"><i></i><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">7</span>맞으면 ○, 틀리면 × 하세요. <em class="hd-kind">확인</em></h2>
+<p><span style="display:inline-block;margin-right:6mm">(　　) N60 Y0 ;의 X는 0이다.</span> <span style="display:inline-block;margin-right:6mm">(　　) G00으로 움직일 때도 판을 깎는다.</span></p></section>
+<div style="height:3mm;flex:none"></div><footer class="hd-foot"><p><b>파일 과제</b> 막힌 칸을 여기서 풀어 본 뒤 원래 주의 유인물로 돌아갑니다. 6주 「구간별 이동표」, 8주 「직선·원호 구간도」가 같은 꼴입니다.</p></footer>
+</article>
+<article class="hd-page">
+<header class="hd-head"><p class="hd-course">컴퓨터 수치제어 가공 · 모듈 2 보충지 · 뒤 · 심화 · 6~11주</p>
+<h1>프로그램과 공구 경로 — 뒤 · 심화</h1><p class="hd-who">반<span></span>번호<span></span>이름<span class="name"></span></p></header>
+<p class="hd-link"><b>언제 쓰나</b> 11주를 끝낸 학생 · 원호가 둘인 판<br><b>쓰는 내용</b> 원호 중심 = 원호 시작점과 끝점에서 반지름만큼 떨어진 점 · 같은 판을 반대로 돌면 G02 ↔ G03</p>
+<section class="hd-ref" aria-label="받는 자료"><p class="hd-cap">받는 자료 · 판 더와 프로그램 더(수업용 가상, 단위 mm)</p>
+<figure style="width:172mm;max-width:100%;margin:.5mm auto"><svg viewBox="0 0 700 196" role="img" aria-label="왼쪽: 판 더(가로 60, 세로 40, 오른쪽 위와 왼쪽 아래 모서리 R10)와 출발점 S. 오른쪽: 프로그램 더 아홉 블록." font-size="14.5"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker><marker id="d" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1.5L10 5L0 8.5z" fill="#111"/></marker></defs><path d="M93 140L208 140L208 71A23 23 0 0 0 185 48L70 48L70 117A23 23 0 0 0 93 140" fill="#eef2f4" stroke="#1d3c48" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="70" cy="140" r="7" fill="#fff" stroke="#9a3b10" stroke-width="2"/><path d="M63 140H77M70 133V147" stroke="#9a3b10" stroke-width="2"/>
+<circle cx="116" cy="186" r="3.6" fill="#1d3c48"/><text x="124" y="190" text-anchor="start" fill="#9a3b10" font-weight="700">S</text>
+<text x="143.6" y="103.6" text-anchor="middle" fill="#111" font-weight="700">판 더</text>
+<path d="M70 143V166.7M208 143V166.7" stroke="#333" stroke-width="0.9"/><path d="M70 160.7H208" stroke="#111" stroke-width="1" marker-start="url(#d)" marker-end="url(#d)"/><text x="139" y="155.7" text-anchor="middle" fill="#111">60</text>
+<text x="194.2" y="42" text-anchor="middle" fill="#111">R10</text>
+<text x="63.1" y="130.8" text-anchor="end" fill="#111">R10</text>
+<text x="300" y="18" text-anchor="start" fill="#111" font-weight="700">프로그램 더(출발 S (20, −20))</text>
+<text x="300" y="40" font-family="Consolas,monospace" font-size="14" fill="#111">N10 G90 G54 G00 X10.0 Y-10.0 ;</text>
+<text x="300" y="58" font-family="Consolas,monospace" font-size="14" fill="#111">N20 G01 Y0 F100 ;</text>
+<text x="300" y="76" font-family="Consolas,monospace" font-size="14" fill="#111">N30 X60.0 ;</text>
+<text x="300" y="94" font-family="Consolas,monospace" font-size="14" fill="#111">N40 Y30.0 ;</text>
+<text x="300" y="112" font-family="Consolas,monospace" font-size="14" fill="#111">N50 G03 X50.0 Y40.0 R10.0 ;</text>
+<text x="300" y="130" font-family="Consolas,monospace" font-size="14" fill="#111">N60 G01 X0 ;</text>
+<text x="300" y="148" font-family="Consolas,monospace" font-size="14" fill="#111">N70 Y10.0 ;</text>
+<text x="300" y="166" font-family="Consolas,monospace" font-size="14" fill="#111">N80 G03 X10.0 Y0 R10.0 ;</text>
+<text x="300" y="184" font-family="Consolas,monospace" font-size="14" fill="#111">N90 G00 Y-10.0 ;</text></svg></figure></section>
+<section class="hd-q"><h2><span class="hd-n">8</span>프로그램 더의 두 원호 블록과 각 원호의 중심 좌표를 쓰세요. <em class="hd-kind">심화</em></h2>
+<table><thead><tr><th class="c">원호 블록</th><th class="c">중심</th><th class="c">원호 블록</th><th class="c">중심</th></tr></thead><tbody><tr><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">9</span>N30~N80의 끝점을 쓰세요. <em class="hd-kind">심화</em></h2>
+<table><thead><tr><th class="c">N30</th><th class="c">N40</th><th class="c">N50</th><th class="c">N60</th><th class="c">N70</th><th class="c">N80</th></tr></thead><tbody><tr><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">10</span>같은 판을 시계 방향으로 도는 프로그램을 쓰면 두 원호의 G 코드는 무엇이 되나요? 까닭과 함께 쓰세요. <em class="hd-kind">심화</em></h2>
+<div class="hd-lines"><i></i><i></i><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">11</span>N90을 G01로 바꾸면 판의 모양과 가공 시간은 어떻게 되나요? <em class="hd-kind">심화</em></h2>
+<div class="hd-lines"><i></i><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">12</span>판 더를 시계 방향으로 돌 때 원호 두 블록을 쓰세요(블록 번호는 마음대로). <em class="hd-kind">심화</em></h2>
+<div class="hd-lines"><i></i><i></i></div></section>
+<div style="height:3mm;flex:none"></div><footer class="hd-foot"><p><b>파일 과제</b> 심화 답은 제출하지 않지만, 10주 「시작점별 궤적 대조표」와 11주 「경로 스케치와 코드 설명」에서 원호 방향을 설명할 때 씁니다.</p></footer>
+</article>
+</body></html>

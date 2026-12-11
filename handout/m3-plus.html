@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>모듈 3 보충지 · 모의 검사와 수정 · 컴퓨터 수치제어 가공</title>
+<link rel="stylesheet" href="https://hongyul67-cpu.github.io/links/handout.css">
+<style>.hd .hd-page>.hd-foot{margin-top:auto}.hd .hd-page>section.hd-q:last-of-type{margin-bottom:3mm}.hd td.l{text-align:left}.hd .hd-ex table{margin-bottom:.5mm}.hd .hd-two{align-items:start}.hd td.tall{height:13mm}.hd .hd-ex td,.hd .hd-ex th{background:#fff}.hd table{border-collapse:separate;border-spacing:0;border-top:.3mm solid #555;border-left:.3mm solid #555}.hd th,.hd td{border-width:0 .3mm .3mm 0}</style></head>
+<body class="hd">
+<nav class="hd-bar" aria-label="유인물 이동"><a href="w12.html">12주 유인물</a><a href="https://hongyul67-cpu.github.io/links-master/semester/cnc.html#w12">17주 작업표</a><a href="../dimension-check.html#practice">시범·연습</a><a href="../dimension-check.html#assignment">파일 과제</a><a href="../index.html">과목 홈</a><button type="button" onclick="print()">A4 인쇄</button></nav>
+<article class="hd-page">
+<header class="hd-head"><p class="hd-course">컴퓨터 수치제어 가공 · 모듈 3 보충지 · 앞 · 쉬운 단계 · 12~17주</p>
+<h1>모의 검사와 수정 — 앞 · 쉬운 단계</h1><p class="hd-who">반<span></span>번호<span></span>이름<span class="name"></span></p></header>
+<p class="hd-link"><b>언제 쓰나</b> 12~17주 유인물에서 막힌 학생 — 허용 범위 → 차이 → 판정 순서로<br><b>쓰는 내용</b> 허용 범위 = 요구 − 공차 ~ 요구 + 공차 · 차이 = 측정 − 요구(부호와 mm를 붙임)</p>
+<section class="hd-ref" aria-label="받는 자료"><p class="hd-cap">받는 자료 · 판 러 도면과 모의 측정값(수업용 가상, 단위 mm)</p>
+<figure style="width:172mm;max-width:100%;margin:.5mm auto"><svg viewBox="0 0 700 192" role="img" aria-label="판 러 도면: 가로 A 70±0.1, 세로 B 40±0.1, 오른쪽 계단 높이 C 20±0.1, 왼쪽 면에서 계단 수직면까지 D 30±0.1, 계단 수직면에서 오른쪽 면까지 E 40±0.1. 오른쪽에 모의 측정값." font-size="14.5"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker><marker id="d" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1.5L10 5L0 8.5z" fill="#111"/></marker></defs><path d="M110 140L278 140L278 92L182 92L182 44L110 44Z" fill="#eef2f4" stroke="#1d3c48" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="110" cy="140" r="7" fill="#fff" stroke="#9a3b10" stroke-width="2"/><path d="M103 140H117M110 133V147" stroke="#9a3b10" stroke-width="2"/>
+<text x="143.6" y="96.8" text-anchor="middle" fill="#111" font-weight="700">판 러</text>
+<path d="M110 143V167.6M278 143V167.6" stroke="#333" stroke-width="0.9"/><path d="M110 161.6H278" stroke="#111" stroke-width="1" marker-start="url(#d)" marker-end="url(#d)"/><text x="194" y="156.6" text-anchor="middle" fill="#111">A 70±0.1</text>
+<path d="M107 140H87.2M107 44H87.2" stroke="#333" stroke-width="0.9"/><path d="M93.2 140V44" stroke="#111" stroke-width="1" marker-start="url(#d)" marker-end="url(#d)"/><text x="87.2" y="97" text-anchor="end" fill="#111">B 40±0.1</text>
+<path d="M281 140H298.4M281 92H298.4" stroke="#333" stroke-width="0.9"/><path d="M292.4 140V92" stroke="#111" stroke-width="1" marker-start="url(#d)" marker-end="url(#d)"/><text x="298.4" y="121" text-anchor="start" fill="#111">C 20±0.1</text>
+<path d="M110 41V21.2M182 41V21.2" stroke="#333" stroke-width="0.9"/><path d="M110 27.2H182" stroke="#111" stroke-width="1" marker-start="url(#d)" marker-end="url(#d)"/><text x="146" y="22.2" text-anchor="middle" fill="#111">D 30±0.1</text>
+<path d="M182 89V62M278 89V62" stroke="#333" stroke-width="0.9"/><path d="M182 68H278" stroke="#111" stroke-width="1" marker-start="url(#d)" marker-end="url(#d)"/><text x="230" y="63" text-anchor="middle" fill="#111">E 40±0.1</text>
+<text x="460" y="40" text-anchor="start" fill="#111" font-weight="700">모의 측정(원래 프로그램)</text>
+<text x="460" y="66" text-anchor="start" fill="#111">A 70.00 · B 40.00 · C 20.00</text>
+<text x="460" y="88" text-anchor="start" fill="#111">D 31.50(왼쪽 면부터)</text>
+<text x="460" y="110" text-anchor="start" fill="#111">E 38.50(계단 수직면부터)</text></svg></figure></section>
+<section class="hd-q"><h2><span class="hd-n">1</span>요구 30 ± 0.1의 허용 범위는 (　　　) ~ (　　　)이고, 측정이 요구보다 작으면 차이의 부호는 (+ / −)입니다. <em class="hd-kind">빈칸</em></h2>
+</section>
+<section class="hd-q hd-ex"><h2><span class="hd-n">2</span>예제 — D 대조 <em class="hd-kind">풀이를 다 보여 줌</em></h2>
+<table><colgroup><col style="width:9%"><col style="width:15%"><col style="width:18%"><col style="width:15%"><col style="width:23%"><col style="width:20%"></colgroup><thead><tr><th class="c">치수</th><th class="c">도면 요구</th><th class="c">허용 범위</th><th class="c">모의 측정</th><th class="c">차이(측정 − 요구)</th><th class="c">판정</th></tr></thead><tbody><tr><td class="c">D</td><td class="c">30 ± 0.1</td><td class="c">29.9~30.1</td><td class="c">31.50</td><td class="c">+1.50 mm</td><td class="c">불합격(크다)</td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">3</span>E를 예제처럼 쓰세요. <em class="hd-kind">따라 풀기</em></h2>
+<table><colgroup><col style="width:9%"><col style="width:15%"><col style="width:18%"><col style="width:15%"><col style="width:23%"><col style="width:20%"></colgroup><thead><tr><th class="c">치수</th><th class="c">도면 요구</th><th class="c">허용 범위</th><th class="c">모의 측정</th><th class="c">차이(측정 − 요구)</th><th class="c">판정</th></tr></thead><tbody><tr><td class="c">E</td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">4</span>A와 C를 예제처럼 쓰세요. <em class="hd-kind">따라 풀기</em></h2>
+<table><colgroup><col style="width:9%"><col style="width:15%"><col style="width:18%"><col style="width:15%"><col style="width:23%"><col style="width:20%"></colgroup><thead><tr><th class="c">치수</th><th class="c">도면 요구</th><th class="c">허용 범위</th><th class="c">모의 측정</th><th class="c">차이(측정 − 요구)</th><th class="c">판정</th></tr></thead><tbody><tr><td class="c">A</td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr><tr><td class="c">C</td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">5</span>도면에서 D의 기준면에 ○, E와 D가 함께 쓰는 면에 △ 하세요. <em class="hd-kind">표시</em></h2>
+</section>
+<section class="hd-q"><h2><span class="hd-n">6</span>D와 E가 같은 크기로 반대 방향으로 어긋난 까닭을 쓰세요. <em class="hd-kind">혼자 풀기</em></h2>
+<div class="hd-lines"><i></i><i></i><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">7</span>맞으면 ○, 틀리면 × 하세요. <em class="hd-kind">확인</em></h2>
+<p><span style="display:inline-block;margin-right:6mm">(　　) 측정 30.08, 요구 30 ± 0.1이면 합격이다.</span> <span style="display:inline-block;margin-right:6mm">(　　) 차이 −1.50은 요구보다 크다는 뜻이다.</span></p></section>
+<div style="height:3mm;flex:none"></div><footer class="hd-foot"><p><b>파일 과제</b> 막힌 칸을 여기서 풀어 본 뒤 원래 주의 유인물로 돌아갑니다. 13주 「요구 치수 대조표」가 같은 꼴입니다.</p></footer>
+</article>
+<article class="hd-page">
+<header class="hd-head"><p class="hd-course">컴퓨터 수치제어 가공 · 모듈 3 보충지 · 뒤 · 심화 · 12~17주</p>
+<h1>모의 검사와 수정 — 뒤 · 심화</h1><p class="hd-who">반<span></span>번호<span></span>이름<span class="name"></span></p></header>
+<p class="hd-link"><b>언제 쓰나</b> 17주를 끝낸 학생 · 오류 블록, 수정안, 짝 기록, 한쪽 공차<br><b>쓰는 내용</b> 오류 블록 = 어긋난 면의 값을 처음 적은 블록 · 수정 뒤에는 모든 치수를 다시 잰다</p>
+<section class="hd-ref" aria-label="받는 자료"><p class="hd-cap">받는 자료 · 판 러 도면과 프로그램 러(공구 중심이 윤곽을 따름)</p>
+<figure style="width:172mm;max-width:100%;margin:.5mm auto"><svg viewBox="0 0 700 192" role="img" aria-label="판 러 도면: 가로 A 70±0.1, 세로 B 40±0.1, 오른쪽 계단 높이 C 20±0.1, 왼쪽 면에서 계단 수직면까지 D 30±0.1, 계단 수직면에서 오른쪽 면까지 E 40±0.1. 오른쪽에 프로그램 러 여덟 블록." font-size="14.5"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker><marker id="d" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1.5L10 5L0 8.5z" fill="#111"/></marker></defs><path d="M110 140L278 140L278 92L182 92L182 44L110 44Z" fill="#eef2f4" stroke="#1d3c48" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="110" cy="140" r="7" fill="#fff" stroke="#9a3b10" stroke-width="2"/><path d="M103 140H117M110 133V147" stroke="#9a3b10" stroke-width="2"/>
+<text x="143.6" y="96.8" text-anchor="middle" fill="#111" font-weight="700">판 러</text>
+<path d="M110 143V167.6M278 143V167.6" stroke="#333" stroke-width="0.9"/><path d="M110 161.6H278" stroke="#111" stroke-width="1" marker-start="url(#d)" marker-end="url(#d)"/><text x="194" y="156.6" text-anchor="middle" fill="#111">A 70±0.1</text>
+<path d="M107 140H87.2M107 44H87.2" stroke="#333" stroke-width="0.9"/><path d="M93.2 140V44" stroke="#111" stroke-width="1" marker-start="url(#d)" marker-end="url(#d)"/><text x="87.2" y="97" text-anchor="end" fill="#111">B 40±0.1</text>
+<path d="M281 140H298.4M281 92H298.4" stroke="#333" stroke-width="0.9"/><path d="M292.4 140V92" stroke="#111" stroke-width="1" marker-start="url(#d)" marker-end="url(#d)"/><text x="298.4" y="121" text-anchor="start" fill="#111">C 20±0.1</text>
+<path d="M110 41V21.2M182 41V21.2" stroke="#333" stroke-width="0.9"/><path d="M110 27.2H182" stroke="#111" stroke-width="1" marker-start="url(#d)" marker-end="url(#d)"/><text x="146" y="22.2" text-anchor="middle" fill="#111">D 30±0.1</text>
+<path d="M182 89V62M278 89V62" stroke="#333" stroke-width="0.9"/><path d="M182 68H278" stroke="#111" stroke-width="1" marker-start="url(#d)" marker-end="url(#d)"/><text x="230" y="63" text-anchor="middle" fill="#111">E 40±0.1</text>
+<text x="450" y="16" text-anchor="start" fill="#111" font-weight="700">프로그램 러</text>
+<text x="450" y="38" font-family="Consolas,monospace" font-size="14" fill="#111">N10 G90 G54 G00 X-15.0 Y0 ;</text>
+<text x="450" y="56" font-family="Consolas,monospace" font-size="14" fill="#111">N20 G01 X70.0 F120 ;</text>
+<text x="450" y="74" font-family="Consolas,monospace" font-size="14" fill="#111">N30 Y20.0 ;</text>
+<text x="450" y="92" font-family="Consolas,monospace" font-size="14" fill="#111">N40 X31.5 ;</text>
+<text x="450" y="110" font-family="Consolas,monospace" font-size="14" fill="#111">N50 Y40.0 ;</text>
+<text x="450" y="128" font-family="Consolas,monospace" font-size="14" fill="#111">N60 X0 ;</text>
+<text x="450" y="146" font-family="Consolas,monospace" font-size="14" fill="#111">N70 Y0 ;</text>
+<text x="450" y="164" font-family="Consolas,monospace" font-size="14" fill="#111">N80 G00 X-15.0 ;</text></svg></figure></section>
+<section class="hd-q"><h2><span class="hd-n">8</span>프로그램 러에서 D·E를 어긋나게 한 오류 블록과 고칠 값을 쓰세요. <em class="hd-kind">심화</em></h2>
+<div class="hd-lines"><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">9</span>수정안 ㉢ 「N50을 X30.0 Y40.0 ;으로」를 적용하면 D는 위·아래 끝에서 각각 얼마이고, 어떤 새 문제가 생기나요? <em class="hd-kind">심화</em></h2>
+<div class="hd-lines"><i></i><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">10</span>짝이 D를 오른쪽 면부터 읽어 38.50으로 적었습니다. 맞는 값과 근거를 쓰세요. <em class="hd-kind">심화</em></h2>
+<div class="hd-lines"><i></i><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">11</span>도면이 D 30.00~30.05(위로만 0.05 허용)로 바뀌었습니다. 측정 30.04와 29.99를 각각 판정하고, 이런 공차를 쓰는 까닭을 짐작해 쓰세요. <em class="hd-kind">심화</em></h2>
+<div class="hd-lines"><i></i><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">12</span>판 러가 모의 검사에서 모두 합격이 된 뒤에도 실제 가공 뒤 다시 확인할 것 두 가지를 쓰세요. <em class="hd-kind">심화</em></h2>
+<div class="hd-lines"><i></i><i></i></div></section>
+<div style="height:3mm;flex:none"></div><footer class="hd-foot"><p><b>파일 과제</b> 심화 답은 제출하지 않지만, 17주 과제 「모의 검사표와 수정안」의 남은 문제를 쓸 때 참고합니다.</p></footer>
+</article>
+</body></html>
