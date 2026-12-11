@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11주 유인물 · 경로 스케치와 코드 설명 · 컴퓨터 수치제어 가공</title>
+<link rel="stylesheet" href="https://hongyul67-cpu.github.io/links/handout.css">
+<style>.hd .hd-page>.hd-foot{margin-top:auto}.hd .hd-page>section.hd-q:last-of-type{margin-bottom:3mm}.hd td.l{text-align:left}.hd .hd-ex table{margin-bottom:.5mm}.hd .hd-two{align-items:start}.hd td.tall{height:13mm}.hd .hd-ex td,.hd .hd-ex th{background:#fff}.hd table{border-collapse:separate;border-spacing:0;border-top:.3mm solid #555;border-left:.3mm solid #555}.hd th,.hd td{border-width:0 .3mm .3mm 0}</style></head>
+<body class="hd">
+<nav class="hd-bar" aria-label="유인물 이동"><a href="../path-trace.html?w=11#slides">11주 수업 슬라이드</a><a href="https://hongyul67-cpu.github.io/links-master/semester/cnc.html#w11">17주 작업표</a><a href="../path-trace.html?w=11#practice">시범·연습</a><a href="m2-plus.html">보충지</a><a href="../path-trace.html#assignment">파일 과제</a><a href="../index.html">과목 홈</a><button type="button" onclick="print()">A4 인쇄</button></nav>
+<article class="hd-page">
+<header class="hd-head"><p class="hd-course">컴퓨터 수치제어 가공 · 11주(21~22차시) · 유인물 · 모듈 2 「프로그램과 모의 공구 경로 대응시키기」</p>
+<h1>경로 스케치와 코드 설명</h1><p class="hd-who">반<span></span>번호<span></span>이름<span class="name"></span></p></header>
+<p class="hd-link"><b>오늘 볼 것</b> 슬라이드 11주 「코드 설명을 경로와 대조해 고치기」 · 학습지 「짝의 설명」 두 줄<br><b>지난주에서 받는 값</b> 6~10주 표(끝점·구간·종류·방향)를 모두 펴 놓고 설명을 대조합니다.</p>
+<section class="hd-ref" aria-label="받는 자료"><p class="hd-cap">받는 자료 · 경로 그림(점선 = G00, 주황 = 원호, 빨간 글씨 = 블록 번호)</p>
+<figure style="width:172mm;max-width:100%;margin:.5mm auto"><svg viewBox="0 0 700 146" role="img" aria-label="왼쪽: 판 차 둘레의 프로그램 다 경로와 블록 번호. 오른쪽: 판 카 둘레의 프로그램 라 경로와 블록 번호." font-size="14.5"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker><marker id="d" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1.5L10 5L0 8.5z" fill="#111"/></marker></defs><path d="M90 112L180 112L180 67A15 15 0 0 0 165 52L90 52L90 112" fill="#eef2f4" stroke="#1d3c48" stroke-width="1.2" stroke-linejoin="round"/>
+<circle cx="90" cy="112" r="7" fill="#fff" stroke="#9a3b10" stroke-width="2"/><path d="M83 112H97M90 105V119" stroke="#9a3b10" stroke-width="2"/>
+<circle cx="45" cy="142" r="3.6" fill="#1d3c48"/><text x="40" y="138" text-anchor="end" fill="#9a3b10" font-weight="700">S</text>
+<path d="M45 142L75 112" fill="none" stroke="#1d3c48" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="7 4" marker-end="url(#a)"/>
+<path d="M75 112L180 112" fill="none" stroke="#1d3c48" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="127.5" y="127" text-anchor="middle" font-size="12" fill="#9a3b10" font-weight="700">N20</text>
+<path d="M180 112L180 67" fill="none" stroke="#1d3c48" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="186" y="93.5" text-anchor="start" font-size="12" fill="#9a3b10" font-weight="700">N30</text>
+<path d="M180 67A15 15 0 0 0 165 52" fill="none" stroke="#9a3b10" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="186.068" y="55.02" text-anchor="middle" font-size="12" fill="#9a3b10" font-weight="700">N40</text>
+<path d="M165 52L90 52" fill="none" stroke="#1d3c48" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="127.5" y="47" text-anchor="middle" font-size="12" fill="#9a3b10" font-weight="700">N50</text>
+<path d="M90 52L90 112" fill="none" stroke="#1d3c48" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="84" y="86" text-anchor="end" font-size="12" fill="#9a3b10" font-weight="700">N60</text>
+<path d="M90 112L75 112" fill="none" stroke="#1d3c48" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="7 4" marker-end="url(#a)"/>
+<path d="M450 112L525 112L525 37L472.5 37A22.5 22.5 0 0 0 450 59.5L450 112" fill="#eef2f4" stroke="#1d3c48" stroke-width="1.2" stroke-linejoin="round"/>
+<circle cx="450" cy="112" r="7" fill="#fff" stroke="#9a3b10" stroke-width="2"/><path d="M443 112H457M450 105V119" stroke="#9a3b10" stroke-width="2"/>
+<circle cx="420" cy="142" r="3.6" fill="#1d3c48"/><text x="415" y="138" text-anchor="end" fill="#9a3b10" font-weight="700">S</text>
+<path d="M420 142L450 127" fill="none" stroke="#1d3c48" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="7 4" marker-end="url(#a)"/>
+<path d="M450 127L450 59.5" fill="none" stroke="#1d3c48" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="444" y="97.25" text-anchor="end" font-size="12" fill="#9a3b10" font-weight="700">N20</text>
+<path d="M450 59.5A22.5 22.5 0 0 1 472.5 37" fill="none" stroke="#9a3b10" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="453.188" y="38.4295" text-anchor="middle" font-size="12" fill="#9a3b10" font-weight="700">N30</text>
+<path d="M472.5 37L525 37" fill="none" stroke="#1d3c48" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="498.75" y="32" text-anchor="middle" font-size="12" fill="#9a3b10" font-weight="700">N40</text>
+<path d="M525 37L525 112" fill="none" stroke="#1d3c48" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="531" y="78.5" text-anchor="start" font-size="12" fill="#9a3b10" font-weight="700">N50</text>
+<path d="M525 112L450 112" fill="none" stroke="#1d3c48" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="487.5" y="127" text-anchor="middle" font-size="12" fill="#9a3b10" font-weight="700">N60</text>
+<path d="M450 112L450 127" fill="none" stroke="#1d3c48" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="7 4" marker-end="url(#a)"/>
+<text x="127.5" y="14" text-anchor="middle" fill="#111" font-weight="700">프로그램 다 경로(예제)</text>
+<text x="487.5" y="14" text-anchor="middle" fill="#111" font-weight="700">프로그램 라 경로(5번)</text></svg></figure></section>
+<section class="hd-q"><h2><span class="hd-n">1</span>좋은 코드 설명에는 블록 번호, (시작점과 끝점 / 프로그램 이름), 이동 종류가 들어갑니다. <em class="hd-kind">빈칸</em></h2>
+</section>
+<section class="hd-q"><h2><span class="hd-n">2</span>짝 A의 설명에서 그림과 다른 낱말에 밑줄을 그으세요. <em class="hd-kind">표시</em></h2>
+</section>
+<section class="hd-q"><h2><span class="hd-n">3</span>고칠 생각을 짝지으세요: 가 시곗바늘 반대 · 나 안 적은 축은 앞 값 · 다 G00은 안 깎음 <em class="hd-kind">짝짓기</em></h2>
+<table><colgroup><col style="width:21%"><col style="width:12%"><col style="width:17%"><col style="width:12%"><col style="width:21%"><col style="width:17%"></colgroup><tbody><tr><th class="c">Y만 보고 X를 0으로</th><td class="hd-blank"></td><th class="c">G03을 시계로</th><td class="hd-blank"></td><th class="c">G00을 절삭으로</th><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q hd-ex"><h2><span class="hd-n">4</span>예제 — 짝 A의 프로그램 다 설명 대조·수정 <em class="hd-kind">풀이를 다 보여 줌</em></h2>
+<table><colgroup><col style="width:17%"><col style="width:35%"><col style="width:7%"><col style="width:41%"></colgroup><thead><tr><th class="c">블록</th><th class="c">짝 A의 설명</th><th class="c">판정</th><th class="c">고친 설명</th></tr></thead><tbody><tr><td class="c"><span class="cd">N30 Y30.0</span></td><td class="l">(0, 30)으로 위로 깎아 올라간다</td><td class="c">×</td><td class="l">(60, 0)→(60, 30) 오른쪽 변, X는 60 그대로</td></tr><tr><td class="c"><span class="cd">N40 G03…R10.0</span></td><td class="l">시계 방향으로 R10 모서리를 깎는다</td><td class="c">×</td><td class="l">반시계(G03), (60, 30)→(50, 40) R10 모서리</td></tr><tr><td class="c"><span class="cd">N50 G01 X0</span></td><td class="l">(50, 40)→(0, 40) 위 변을 깎는다</td><td class="c">○</td><td class="l">그대로</td></tr><tr><td class="c"><span class="cd">N70 G00 X-10.0</span></td><td class="l">판의 왼쪽 면을 깎으며 빠져나간다</td><td class="c">×</td><td class="l">깎지 않고 빠르게 (−10, 0)으로(G00)</td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">5</span>짝 B의 프로그램 라 설명을 예제처럼 판정하고 고치세요. <em class="hd-kind">따라 풀기</em></h2>
+<table><colgroup><col style="width:17%"><col style="width:35%"><col style="width:7%"><col style="width:41%"></colgroup><thead><tr><th class="c">블록</th><th class="c">짝 B의 설명</th><th class="c">판정</th><th class="c">고친 설명</th></tr></thead><tbody><tr><td class="c"><span class="cd">N20 G01 Y35.0</span></td><td class="l">왼쪽 변을 따라 위로 (0, 35)까지 깎는다</td><td class="hd-blank"></td><td class="hd-blank"></td></tr><tr><td class="c"><span class="cd">N30 G02…R15.0</span></td><td class="l">반시계 방향으로 R15 모서리를 깎는다</td><td class="hd-blank"></td><td class="hd-blank"></td></tr><tr><td class="c"><span class="cd">N50 Y0</span></td><td class="l">Y로 0만큼, 움직이지 않는다</td><td class="hd-blank"></td><td class="hd-blank"></td></tr><tr><td class="c"><span class="cd">N70 G00 Y-10.0</span></td><td class="l">깎지 않고 빠르게 아래로 빠져나간다</td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">6</span>프로그램 라′(10주) N50 「G03 X0 Y35.0 R15.0 ;」의 설명을 한 줄로 쓰세요. <em class="hd-kind">따라 풀기</em></h2>
+<div class="hd-lines"><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">7</span>학습지 프로그램 가의 경로를 블록 번호와 함께 다시 그리고, 짝의 설명 두 줄(N40·N60)을 판정·수정해 모든 블록의 설명을 완성하세요. <em class="hd-kind">혼자 풀기</em></h2>
+<div class="hd-lines"><i></i><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">8</span>맞으면 ○, 틀리면 × 하세요. <em class="hd-kind">확인</em></h2>
+<p><span style="display:inline-block;margin-right:6mm">(　　) 설명을 고칠 때는 코드와 경로 그림을 둘 다 다시 본다.</span> <span style="display:inline-block;margin-right:6mm">(　　) 원호 설명에는 방향과 R을 함께 쓴다.</span></p></section>
+<footer class="hd-foot"><p><b>파일 과제</b> 7번이 파일 과제 11번 「11주 · 경로 스케치와 코드 설명」(모듈 2 결과물)입니다.</p>
+<p><b>다음 주(12주)</b> 모의 가공 결과에서 검사할 치수와 기준면을 고릅니다.</p></footer>
+</article>
+</body></html>

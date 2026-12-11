@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6주 유인물 · 구간별 이동표 · 컴퓨터 수치제어 가공</title>
+<link rel="stylesheet" href="https://hongyul67-cpu.github.io/links/handout.css">
+<style>.hd .hd-page>.hd-foot{margin-top:auto}.hd .hd-page>section.hd-q:last-of-type{margin-bottom:3mm}.hd td.l{text-align:left}.hd .hd-ex table{margin-bottom:.5mm}.hd .hd-two{align-items:start}.hd td.tall{height:13mm}.hd .hd-ex td,.hd .hd-ex th{background:#fff}.hd table{border-collapse:separate;border-spacing:0;border-top:.3mm solid #555;border-left:.3mm solid #555}.hd th,.hd td{border-width:0 .3mm .3mm 0}</style></head>
+<body class="hd">
+<nav class="hd-bar" aria-label="유인물 이동"><a href="../path-trace.html?w=6#slides">6주 수업 슬라이드</a><a href="https://hongyul67-cpu.github.io/links-master/semester/cnc.html#w6">17주 작업표</a><a href="../path-trace.html?w=6#practice">시범·연습</a><a href="m2-plus.html">보충지</a><a href="../path-trace.html#assignment">파일 과제</a><a href="../index.html">과목 홈</a><button type="button" onclick="print()">A4 인쇄</button></nav>
+<article class="hd-page">
+<header class="hd-head"><p class="hd-course">컴퓨터 수치제어 가공 · 6주(11~12차시) · 유인물 · 모듈 2 「프로그램과 모의 공구 경로 대응시키기」</p>
+<h1>구간별 이동표</h1><p class="hd-who">반<span></span>번호<span></span>이름<span class="name"></span></p></header>
+<p class="hd-link"><b>오늘 볼 것</b> 슬라이드 6주 「블록 번호와 시작점·끝점」 · 학습지 판 다·프로그램 가 · 배우기 「코드 도감 G00·G01」<br><b>지난주에서 받는 값</b> 5주까지 쓴 공작물 좌표(원점 = 왼쪽 아래 ⊕)로 끝점을 읽습니다.</p>
+<section class="hd-ref" aria-label="받는 자료"><p class="hd-cap">받는 자료 · 두 판과 프로그램(수업용 가상, 원점 ⊕ = 왼쪽 아래, 단위 mm) · S는 공구가 처음 있는 곳</p>
+<figure style="width:172mm;max-width:100%;margin:.5mm auto"><svg viewBox="0 0 700 172" role="img" aria-label="왼쪽: 판 차(가로 60, 세로 40, 오른쪽 위 R10)와 프로그램 다 일곱 블록, 출발점 S(−30,−20). 오른쪽: 판 카(가로 50, 세로 50, 왼쪽 위 R15)와 프로그램 라 일곱 블록, 출발점 S(−20,−20)." font-size="14.5"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker><marker id="d" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1.5L10 5L0 8.5z" fill="#111"/></marker></defs><path d="M50 132L116 132L116 99A11 11 0 0 0 105 88L50 88L50 132" fill="#eef2f4" stroke="#1d3c48" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="50" cy="132" r="7" fill="#fff" stroke="#9a3b10" stroke-width="2"/><path d="M43 132H57M50 125V139" stroke="#9a3b10" stroke-width="2"/>
+<circle cx="17" cy="154" r="3.6" fill="#1d3c48"/><text x="12" y="150" text-anchor="end" fill="#9a3b10" font-weight="700">S</text>
+<path d="M50 135V156.7M116 135V156.7" stroke="#333" stroke-width="0.9"/><path d="M50 150.7H116" stroke="#111" stroke-width="1" marker-start="url(#d)" marker-end="url(#d)"/><text x="83" y="145.7" text-anchor="middle" fill="#111">60</text>
+<path d="M47 132H31.9M47 88H31.9" stroke="#333" stroke-width="0.9"/><path d="M37.9 132V88" stroke="#111" stroke-width="1" marker-start="url(#d)" marker-end="url(#d)"/><text x="31.9" y="115" text-anchor="end" fill="#111">40</text>
+<text x="107.2" y="82" text-anchor="middle" fill="#111">R10</text>
+<text x="78.6" y="114.4" text-anchor="middle" fill="#111">판 차</text>
+<text x="10" y="22" text-anchor="start" fill="#111" font-weight="700">프로그램 다(판 차)</text>
+<text x="10" y="42" text-anchor="start" fill="#111">출발 S(-30, -20)</text>
+<text x="142" y="30" font-family="Consolas,monospace" font-size="13" fill="#111">N10 G90 G54 G00 X-10.0 Y0 ;</text>
+<text x="142" y="49" font-family="Consolas,monospace" font-size="13" fill="#111">N20 G01 X60.0 F100 ;</text>
+<text x="142" y="68" font-family="Consolas,monospace" font-size="13" fill="#111">N30 Y30.0 ;</text>
+<text x="142" y="87" font-family="Consolas,monospace" font-size="13" fill="#111">N40 G03 X50.0 Y40.0 R10.0 ;</text>
+<text x="142" y="106" font-family="Consolas,monospace" font-size="13" fill="#111">N50 G01 X0 ;</text>
+<text x="142" y="125" font-family="Consolas,monospace" font-size="13" fill="#111">N60 Y0 ;</text>
+<text x="142" y="144" font-family="Consolas,monospace" font-size="13" fill="#111">N70 G00 X-10.0 ;</text>
+<path d="M402 132L457 132L457 77L418.5 77A16.5 16.5 0 0 0 402 93.5L402 132" fill="#eef2f4" stroke="#1d3c48" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="402" cy="132" r="7" fill="#fff" stroke="#9a3b10" stroke-width="2"/><path d="M395 132H409M402 125V139" stroke="#9a3b10" stroke-width="2"/>
+<circle cx="380" cy="154" r="3.6" fill="#1d3c48"/><text x="375" y="150" text-anchor="end" fill="#9a3b10" font-weight="700">S</text>
+<path d="M402 135V156.7M457 135V156.7" stroke="#333" stroke-width="0.9"/><path d="M402 150.7H457" stroke="#111" stroke-width="1" marker-start="url(#d)" marker-end="url(#d)"/><text x="429.5" y="145.7" text-anchor="middle" fill="#111">50</text>
+<path d="M399 132H383.9M399 77H383.9" stroke="#333" stroke-width="0.9"/><path d="M389.9 132V77" stroke="#111" stroke-width="1" marker-start="url(#d)" marker-end="url(#d)"/><text x="383.9" y="109.5" text-anchor="end" fill="#111">50</text>
+<text x="413" y="71" text-anchor="middle" fill="#111">R15</text>
+<text x="432.8" y="110" text-anchor="middle" fill="#111">판 카</text>
+<text x="362" y="22" text-anchor="start" fill="#111" font-weight="700">프로그램 라(판 카)</text>
+<text x="362" y="42" text-anchor="start" fill="#111">출발 S(-20, -20)</text>
+<text x="494" y="30" font-family="Consolas,monospace" font-size="13" fill="#111">N10 G90 G54 G00 X0 Y-10.0 ;</text>
+<text x="494" y="49" font-family="Consolas,monospace" font-size="13" fill="#111">N20 G01 Y35.0 F100 ;</text>
+<text x="494" y="68" font-family="Consolas,monospace" font-size="13" fill="#111">N30 G02 X15.0 Y50.0 R15.0 ;</text>
+<text x="494" y="87" font-family="Consolas,monospace" font-size="13" fill="#111">N40 G01 X50.0 ;</text>
+<text x="494" y="106" font-family="Consolas,monospace" font-size="13" fill="#111">N50 Y0 ;</text>
+<text x="494" y="125" font-family="Consolas,monospace" font-size="13" fill="#111">N60 X0 ;</text>
+<text x="494" y="144" font-family="Consolas,monospace" font-size="13" fill="#111">N70 G00 Y-10.0 ;</text>
+<path d="M350 10L350 170" stroke="#222" stroke-width="1" fill="none"/></svg></figure></section>
+<section class="hd-q"><h2><span class="hd-n">1</span>프로그램 한 줄을 (　　　　)이라 하고, 블록에 적지 않은 축은 (앞 블록의 값 / 0)을 그대로 씁니다. <em class="hd-kind">빈칸</em></h2>
+</section>
+<section class="hd-q"><h2><span class="hd-n">2</span>프로그램 다에서 X와 Y를 둘 다 적은 블록에 ○, 한 축만 적은 블록에 △를 하세요. <em class="hd-kind">표시</em></h2>
+</section>
+<section class="hd-q"><h2><span class="hd-n">3</span>글자의 뜻을 고르세요: 가 끝점 좌표 · 나 이송 속도 · 다 블록 번호 · 라 움직이는 방식 <em class="hd-kind">짝짓기</em></h2>
+<table><tbody><tr><th class="c">N</th><td class="hd-blank"></td><th class="c">G</th><td class="hd-blank"></td><th class="c">X·Y</th><td class="hd-blank"></td><th class="c">F</th><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q hd-ex"><h2><span class="hd-n">4</span>예제 — 프로그램 다의 블록마다 시작점과 끝점 <em class="hd-kind">풀이를 다 보여 줌</em></h2>
+<table><colgroup><col style="width:10%"><col style="width:12%"><col style="width:12%"><col style="width:12%"><col style="width:12%"><col style="width:12%"><col style="width:12%"><col style="width:12%"></colgroup><thead><tr><th class="c">블록</th><th class="c">N10</th><th class="c">N20</th><th class="c">N30</th><th class="c">N40</th><th class="c">N50</th><th class="c">N60</th><th class="c">N70</th></tr></thead><tbody><tr><th class="c">시작점</th><td class="c">(-30, -20)</td><td class="c">(-10, 0)</td><td class="c">(60, 0)</td><td class="c">(60, 30)</td><td class="c">(50, 40)</td><td class="c">(0, 40)</td><td class="c">(0, 0)</td></tr><tr><th class="c">끝점</th><td class="c">(-10, 0)</td><td class="c">(60, 0)</td><td class="c">(60, 30)</td><td class="c">(50, 40)</td><td class="c">(0, 40)</td><td class="c">(0, 0)</td><td class="c">(-10, 0)</td></tr></tbody></table><p>N30 Y30.0 ;은 X를 적지 않았으므로 X는 앞 블록의 60을 그대로 씁니다 → 끝점 (60, 30).</p></section>
+<section class="hd-q"><h2><span class="hd-n">5</span>프로그램 라를 예제처럼 채우세요. <em class="hd-kind">따라 풀기</em></h2>
+<table><colgroup><col style="width:10%"><col style="width:12%"><col style="width:12%"><col style="width:12%"><col style="width:12%"><col style="width:12%"><col style="width:12%"><col style="width:12%"></colgroup><thead><tr><th class="c">블록</th><th class="c">N10</th><th class="c">N20</th><th class="c">N30</th><th class="c">N40</th><th class="c">N50</th><th class="c">N60</th><th class="c">N70</th></tr></thead><tbody><tr><th class="c">시작점</th><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr><tr><th class="c">끝점</th><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">6</span>프로그램 라에서 적지 않은 축의 값을 쓰세요. <em class="hd-kind">따라 풀기</em></h2>
+<table><colgroup><col style="width:20%"><col style="width:20%"><col style="width:20%"><col style="width:20%"><col style="width:20%"></colgroup><thead><tr><th class="c">블록</th><th class="c">N20 Y35.0</th><th class="c">N40 X50.0</th><th class="c">N50 Y0</th><th class="c">N60 X0</th></tr></thead><tbody><tr><th class="c">적지 않은 축 = 값</th><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">7</span>학습지의 프로그램 가(출발 (−20, −30)) N10~N80의 시작점과 끝점을 쓰세요. <em class="hd-kind">혼자 풀기</em></h2>
+<table><colgroup><col style="width:12%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:11%"></colgroup><thead><tr><th class="c">블록</th><th class="c">N10</th><th class="c">N20</th><th class="c">N30</th><th class="c">N40</th><th class="c">N50</th><th class="c">N60</th><th class="c">N70</th><th class="c">N80</th></tr></thead><tbody><tr><th class="c">시작점</th><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr><tr><th class="c">끝점</th><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">8</span>맞으면 ○, 틀리면 × 하세요. <em class="hd-kind">확인</em></h2>
+<p><span style="display:inline-block;margin-right:6mm">(　　) 한 블록의 끝점은 다음 블록의 시작점이다.</span> <span style="display:inline-block;margin-right:6mm">(　　) Y0은 Y로 움직이지 말라는 뜻이다(G90).</span></p></section>
+<footer class="hd-foot"><p><b>파일 과제</b> 7번 표는 파일 과제 6번 「6주 · 구간별 이동표」에 옮깁니다. 11주까지 이 종이를 보관하세요.</p>
+<p><b>다음 주(7주)</b> 처음 두 블록의 경로를 먼저 그리고, 모의 화면에서 한 블록씩 실행해 대조합니다.</p></footer>
+</article>
+</body></html>

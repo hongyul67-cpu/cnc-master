@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8주 유인물 · 직선·원호 구간도 · 컴퓨터 수치제어 가공</title>
+<link rel="stylesheet" href="https://hongyul67-cpu.github.io/links/handout.css">
+<style>.hd .hd-page>.hd-foot{margin-top:auto}.hd .hd-page>section.hd-q:last-of-type{margin-bottom:3mm}.hd td.l{text-align:left}.hd .hd-ex table{margin-bottom:.5mm}.hd .hd-two{align-items:start}.hd td.tall{height:13mm}.hd .hd-ex td,.hd .hd-ex th{background:#fff}.hd table{border-collapse:separate;border-spacing:0;border-top:.3mm solid #555;border-left:.3mm solid #555}.hd th,.hd td{border-width:0 .3mm .3mm 0}</style></head>
+<body class="hd">
+<nav class="hd-bar" aria-label="유인물 이동"><a href="../path-trace.html?w=8#slides">8주 수업 슬라이드</a><a href="https://hongyul67-cpu.github.io/links-master/semester/cnc.html#w8">17주 작업표</a><a href="../path-trace.html?w=8#practice">시범·연습</a><a href="m2-plus.html">보충지</a><a href="../path-trace.html#assignment">파일 과제</a><a href="../index.html">과목 홈</a><button type="button" onclick="print()">A4 인쇄</button></nav>
+<article class="hd-page">
+<header class="hd-head"><p class="hd-course">컴퓨터 수치제어 가공 · 8주(15~16차시) · 유인물 · 모듈 2 「프로그램과 모의 공구 경로 대응시키기」</p>
+<h1>직선·원호 구간도</h1><p class="hd-who">반<span></span>번호<span></span>이름<span class="name"></span></p></header>
+<p class="hd-link"><b>오늘 볼 것</b> 슬라이드 8주 「직선(G01)과 원호(G02·G03)」 · 학습지 프로그램 가 N40 · 배우기 「G02·G03」<br><b>지난주에서 받는 값</b> 6주 이동표의 끝점을 그대로 써서 구간을 나눕니다.</p>
+<section class="hd-ref" aria-label="받는 자료"><p class="hd-cap">받는 자료 · 프로그램 다의 경로와 원호 방향 견본(프로그램 다·라는 6주 유인물)</p>
+<figure style="width:172mm;max-width:100%;margin:.5mm auto"><svg viewBox="0 0 700 158" role="img" aria-label="왼쪽: 판 차 둘레를 도는 프로그램 다 경로, N40만 원호. 가운데: G02 시계 방향, G03 반시계 방향 견본. 오른쪽: 방향을 가릴 원호 세 개 가·나·다." font-size="14.5"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker><marker id="d" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1.5L10 5L0 8.5z" fill="#111"/></marker></defs><path d="M70 120L202 120L202 54A22 22 0 0 0 180 32L70 32L70 120" fill="#eef2f4" stroke="#1d3c48" stroke-width="1.4" stroke-linejoin="round"/>
+<circle cx="70" cy="120" r="7" fill="#fff" stroke="#9a3b10" stroke-width="2"/><path d="M63 120H77M70 113V127" stroke="#9a3b10" stroke-width="2"/>
+<path d="M48 120L202 120" fill="none" stroke="#1d3c48" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M202 120L202 54" fill="none" stroke="#1d3c48" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M202 54A22 22 0 0 0 180 32" fill="none" stroke="#9a3b10" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M180 32L70 32" fill="none" stroke="#1d3c48" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M70 32L70 120" fill="none" stroke="#1d3c48" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="136" y="18" text-anchor="middle" fill="#111" font-weight="700">판 차 · 프로그램 다 N20~N60(예제)</text>
+<text x="206.4" y="32" text-anchor="start" fill="#111" font-weight="700">N40</text>
+<circle cx="330" cy="70" r="30" fill="none" stroke="#999" stroke-dasharray="3 3"/>
+<path d="M300 70A30 30 0 0 1 330 40" fill="none" stroke="#9a3b10" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="330" y="122" text-anchor="middle" fill="#111" font-weight="700">G02 시계</text>
+<circle cx="450" cy="70" r="30" fill="none" stroke="#999" stroke-dasharray="3 3"/>
+<path d="M420 70A30 30 0 0 0 450 100" fill="none" stroke="#9a3b10" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="450" y="122" text-anchor="middle" fill="#111" font-weight="700">G03 반시계</text>
+<text x="390" y="150" text-anchor="middle" fill="#111">위(+Z)에서 내려다본 방향</text>
+<path d="M525 67A21 21 0 0 1 546 46" fill="none" stroke="#1d3c48" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a)"/>
+<circle cx="546" cy="67" r="2.4" fill="#1d3c48"/>
+<text x="546" y="112" text-anchor="middle" fill="#111" font-weight="700">가</text>
+<path d="M598 88A21 21 0 0 0 619 67" fill="none" stroke="#1d3c48" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a)"/>
+<circle cx="598" cy="67" r="2.4" fill="#1d3c48"/>
+<text x="598" y="112" text-anchor="middle" fill="#111" font-weight="700">나</text>
+<path d="M671 67A21 21 0 0 1 650 88" fill="none" stroke="#1d3c48" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a)"/>
+<circle cx="650" cy="67" r="2.4" fill="#1d3c48"/>
+<text x="650" y="112" text-anchor="middle" fill="#111" font-weight="700">다</text>
+<text x="612" y="30" text-anchor="middle" fill="#111" font-weight="700">3번의 원호</text>
+<text x="612" y="132" text-anchor="middle" fill="#111">점 = 원호 중심</text></svg></figure></section>
+<section class="hd-q"><h2><span class="hd-n">1</span>위에서 내려다볼 때 G02는 (시계 / 반시계) 방향, G03은 (시계 / 반시계) 방향 원호이고, R은 원호의 (　　　　)입니다. <em class="hd-kind">빈칸</em></h2>
+</section>
+<section class="hd-q"><h2><span class="hd-n">2</span>왼쪽 그림에서 공구가 가는 방향이 바뀌는 점에 모두 ○ 하세요. <em class="hd-kind">표시</em></h2>
+</section>
+<section class="hd-q"><h2><span class="hd-n">3</span>오른쪽 원호 가·나·다가 G02인지 G03인지 쓰세요(화살표가 가는 방향, 점이 중심). <em class="hd-kind">짝짓기</em></h2>
+<table><tbody><tr><th class="c">가</th><td class="hd-blank"></td><th class="c">나</th><td class="hd-blank"></td><th class="c">다</th><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q hd-ex"><h2><span class="hd-n">4</span>예제 — 프로그램 다의 직선·원호 구간 <em class="hd-kind">풀이를 다 보여 줌</em></h2>
+<table><colgroup><col style="width:22%"><col style="width:15%"><col style="width:15%"><col style="width:18%"><col style="width:15%"><col style="width:15%"></colgroup><thead><tr><th class="c">블록</th><th class="c">N20</th><th class="c">N30</th><th class="c">N40</th><th class="c">N50</th><th class="c">N60</th></tr></thead><tbody><tr><th class="c">구간</th><td class="c">직선</td><td class="c">직선</td><td class="c">원호 R10</td><td class="c">직선</td><td class="c">직선</td></tr><tr><th class="c">끝점(방향 바뀌는 점)</th><td class="c">(60, 0)</td><td class="c">(60, 30)</td><td class="c">(50, 40)</td><td class="c">(0, 40)</td><td class="c">(0, 0)</td></tr></tbody></table><p>N40이 G03인 근거: 중심 (50, 30) 둘레를 (60, 30) → (50, 40)으로, 위에서 보면 시곗바늘과 반대로 돈다.</p></section>
+<section class="hd-q"><h2><span class="hd-n">5</span>프로그램 라(6주 유인물)를 예제처럼 나누고, N30이 G02인 근거를 쓰세요. <em class="hd-kind">따라 풀기</em></h2>
+<table><colgroup><col style="width:22%"><col style="width:15%"><col style="width:15%"><col style="width:18%"><col style="width:15%"><col style="width:15%"></colgroup><thead><tr><th class="c">블록</th><th class="c">N20</th><th class="c">N30</th><th class="c">N40</th><th class="c">N50</th><th class="c">N60</th></tr></thead><tbody><tr><th class="c">구간</th><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr><tr><th class="c">끝점</th><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table><div class="hd-lines"><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">6</span>반지름 20인 두 원호의 G 코드를 쓰세요. ① (40, 0) → (60, 20), 중심 (40, 20) ② (0, 20) → (20, 40), 중심 (20, 20) <em class="hd-kind">따라 풀기</em></h2>
+<table><tbody><tr><th class="c">①</th><td class="hd-blank"></td><th class="c">②</th><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">7</span>학습지 프로그램 가의 직선 구간과 원호 구간을 다른 색으로 칠하고, 방향이 바뀌는 점의 좌표와 N40이 G03인 근거를 쓰세요. <em class="hd-kind">혼자 풀기</em></h2>
+<div class="hd-lines"><i></i><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">8</span>맞으면 ○, 틀리면 × 하세요. <em class="hd-kind">확인</em></h2>
+<p><span style="display:inline-block;margin-right:6mm">(　　) 같은 끝점이라도 G02와 G03은 다른 쪽으로 돈다.</span> <span style="display:inline-block;margin-right:6mm">(　　) R은 원호의 지름이다.</span></p></section>
+<footer class="hd-foot"><p><b>파일 과제</b> 7번 답은 파일 과제 8번 「8주 · 직선·원호 구간도」에 씁니다.</p>
+<p><b>다음 주(9주)</b> 위치 이동(G00)과 절삭 이동을 나누고, 절삭 블록이 판의 어느 변을 남기는지 씁니다.</p></footer>
+</article>
+</body></html>
