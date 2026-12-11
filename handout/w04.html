@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4주 유인물 · 두 좌표 표현 비교도 · 컴퓨터 수치제어 가공</title>
+<link rel="stylesheet" href="https://hongyul67-cpu.github.io/links/handout.css">
+<style>.hd .hd-page>.hd-foot{margin-top:auto}.hd .hd-page>section.hd-q:last-of-type{margin-bottom:3mm}.hd td.l{text-align:left}.hd .hd-ex table{margin-bottom:.5mm}.hd .hd-two{align-items:start}.hd td.tall{height:13mm}.hd .hd-ex td,.hd .hd-ex th{background:#fff}.hd table{border-collapse:separate;border-spacing:0;border-top:.3mm solid #555;border-left:.3mm solid #555}.hd th,.hd td{border-width:0 .3mm .3mm 0}</style></head>
+<body class="hd">
+<nav class="hd-bar" aria-label="유인물 이동"><a href="../work-coord.html?w=4#slides">4주 수업 슬라이드</a><a href="https://hongyul67-cpu.github.io/links-master/semester/cnc.html#w4">17주 작업표</a><a href="../work-coord.html?w=4#practice">시범·연습</a><a href="m1-plus.html">보충지</a><a href="../work-coord.html#assignment">파일 과제</a><a href="../index.html">과목 홈</a><button type="button" onclick="print()">A4 인쇄</button></nav>
+<article class="hd-page">
+<header class="hd-head"><p class="hd-course">컴퓨터 수치제어 가공 · 4주(7~8차시) · 유인물 · 모듈 1 「공작물 기준 좌표 읽기」</p>
+<h1>두 좌표 표현 비교도</h1><p class="hd-who">반<span></span>번호<span></span>이름<span class="name"></span></p></header>
+<p class="hd-link"><b>오늘 볼 것</b> 슬라이드 4주 「증분지령을 격자에 옮기기」 · 학습지 판 가 증분 목록 · 배우기 「G91 증분지령」<br><b>지난주에서 받는 값</b> 3주 7번 표(판 가 P1~P5 절대좌표)를 펴 놓고 오늘 끝점과 대조합니다.</p>
+<section class="hd-ref" aria-label="받는 자료"><p class="hd-cap">받는 자료 · 증분 목록 두 가지(Q1·R1에서 출발) · 왼쪽 그림은 예제의 목록을 옮긴 것</p>
+<p><b>판 아 목록(예제)</b> <span class="cd">G91 X70.0 ; Y30.0 ; X-30.0 Y20.0 ; X-40.0 ; Y-50.0 ;</span></p><p><b>판 자 목록(5·6번)</b> <span class="cd">G91 X90.0 ; Y20.0 ; X-30.0 ; Y20.0 ; X-60.0 ; Y-40.0 ;</span></p><figure style="width:172mm;max-width:100%;margin:.5mm auto"><svg viewBox="0 0 700 156" role="img" aria-label="왼쪽: 판 아의 증분 목록 다섯 블록을 원점부터 화살표로 이은 그림. 오른쪽: 판 자용 빈 격자, R1에서 출발." font-size="14.5"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker><marker id="d" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1.5L10 5L0 8.5z" fill="#111"/></marker></defs><path d="M80 128V23M97.5 128V23M115 128V23M132.5 128V23M150 128V23M167.5 128V23M185 128V23M202.5 128V23M220 128V23M80 128H220M80 110.5H220M80 93H220M80 75.5H220M80 58H220M80 40.5H220M80 23H220" fill="none" stroke="#c9d3d8" stroke-width="0.8"/>
+<path d="M80 128L202.5 128" stroke="#111" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<text x="141.25" y="122" text-anchor="middle" fill="#111" font-weight="700">1</text>
+<path d="M202.5 128L202.5 75.5" stroke="#111" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<text x="212.5" y="105.75" text-anchor="start" fill="#111" font-weight="700">2</text>
+<path d="M202.5 75.5L150 40.5" stroke="#111" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<text x="176.25" y="62" text-anchor="middle" fill="#111" font-weight="700">3</text>
+<path d="M150 40.5L80 40.5" stroke="#111" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<text x="115" y="34.5" text-anchor="middle" fill="#111" font-weight="700">4</text>
+<path d="M80 40.5L80 128" stroke="#111" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<text x="90" y="88.25" text-anchor="start" fill="#111" font-weight="700">5</text>
+<text x="150" y="18" text-anchor="middle" fill="#111" font-weight="700">판 아 목록을 옮긴 그림(예제)</text>
+<path d="M420 128V23M437.5 128V23M455 128V23M472.5 128V23M490 128V23M507.5 128V23M525 128V23M542.5 128V23M560 128V23M577.5 128V23M595 128V23M420 128H595M420 110.5H595M420 93H595M420 75.5H595M420 58H595M420 40.5H595M420 23H595" fill="none" stroke="#c9d3d8" stroke-width="0.8"/>
+<circle cx="420" cy="128" r="3.6" fill="#1d3c48"/><text x="412" y="133" text-anchor="end" fill="#9a3b10" font-weight="700">R1 출발</text>
+<text x="507.5" y="18" text-anchor="middle" fill="#111" font-weight="700">빈 격자(5번에 그리기)</text>
+<text x="350" y="150" text-anchor="middle" fill="#111">격자 한 칸 = 10 mm · 원점은 왼쪽 아래 · 화살표 옆 수 = 블록 차례</text></svg></figure></section>
+<section class="hd-q"><h2><span class="hd-n">1</span>G91의 수는 (프로그램 원점 / 바로 앞 위치)에서 움직일 양이고, 적지 않은 축은 (안 움직인다 / 원점으로 간다). <em class="hd-kind">빈칸</em></h2>
+</section>
+<section class="hd-q"><h2><span class="hd-n">2</span>판 아 목록에서 두 축이 함께 움직이는(비스듬한) 블록에 ○ 하세요. <em class="hd-kind">표시</em></h2>
+</section>
+<section class="hd-q"><h2><span class="hd-n">3</span>앞 위치가 (70, 0)일 때 같은 곳으로 가는 G91 블록을 가~다에서 고르세요. <em class="hd-kind">짝짓기</em></h2>
+<p>가 <span class="cd">G91 Y30.0 ;</span>　나 <span class="cd">G91 X-70.0 ;</span>　다 <span class="cd">G91 X-30.0 ;</span></p><table><colgroup><col style="width:16%"><col style="width:14%"><col style="width:24%"><col style="width:14%"><col style="width:16%"><col style="width:16%"></colgroup><tbody><tr><th class="c">G90 X40.0 ;</th><td class="hd-blank"></td><th class="c">G90 X70.0 Y30.0 ;</th><td class="hd-blank"></td><th class="c">G90 X0 ;</th><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q hd-ex"><h2><span class="hd-n">4</span>예제 — 판 아 목록의 끝점을 3주 절대좌표와 대조 <em class="hd-kind">풀이를 다 보여 줌</em></h2>
+<table><colgroup><col style="width:16%"><col style="width:17%"><col style="width:16%"><col style="width:18%"><col style="width:17%"><col style="width:16%"></colgroup><thead><tr><th class="c">블록</th><th class="c">1</th><th class="c">2</th><th class="c">3</th><th class="c">4</th><th class="c">5</th></tr></thead><tbody><tr><th class="c">앞 위치 + 이동</th><td class="l">(0,0)+(70,0)</td><td class="l">(70,0)+(0,30)</td><td class="l">(70,30)+(−30,20)</td><td class="l">(40,50)+(−40,0)</td><td class="l">(0,50)+(0,−50)</td></tr><tr><th class="c">끝점 · 3주 표와</th><td class="c">(70, 0) Q2 ○</td><td class="c">(70, 30) Q3 ○</td><td class="c">(40, 50) Q4 ○</td><td class="c">(0, 50) Q5 ○</td><td class="c">(0, 0) Q1 ○</td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">5</span>판 자 목록을 빈 격자에 화살표로 그리고 블록마다 끝점을 쓰세요. 3주 6번의 R 좌표와 대조해 ○·×를 하세요. <em class="hd-kind">따라 풀기</em></h2>
+<table><thead><tr><th class="c">블록</th><th class="c">1</th><th class="c">2</th><th class="c">3</th><th class="c">4</th><th class="c">5</th><th class="c">6</th></tr></thead><tbody><tr><th class="c">끝점</th><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr><tr><th class="c">R 좌표와</th><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">6</span>5번에서 처음 어긋난 블록과 바르게 고친 블록을 쓰세요. 마지막 블록도 고쳐야 하나요? <em class="hd-kind">따라 풀기</em></h2>
+<table><thead><tr><th class="c">처음 어긋난 블록</th><th class="c">고친 블록</th><th class="c">마지막 블록</th></tr></thead><tbody><tr><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">7</span>학습지 판 가의 증분 목록을 학습지 빈 격자에 옮기고, 3주 절대좌표와 대조해 처음 어긋난 블록과 고친 블록을 쓰세요. <em class="hd-kind">혼자 풀기</em></h2>
+<div class="hd-lines"><i></i><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">8</span>맞으면 ○, 틀리면 × 하세요. <em class="hd-kind">확인</em></h2>
+<p><span style="display:inline-block;margin-right:6mm">(　　) 끝점이 원점으로 돌아오면 목록이 모두 맞다.</span> <span style="display:inline-block;margin-right:6mm">(　　) G91 X0 ;은 X로 움직이지 않는다.</span></p></section>
+<footer class="hd-foot"><p><b>파일 과제</b> 7번 그림과 답은 파일 과제 4번 「4주 · 두 좌표 표현 비교도」에 씁니다.</p>
+<p><b>다음 주(5주)</b> 원점을 다른 모서리로 옮기면 무엇이 바뀌는지 봅니다.</p></footer>
+</article>
+</body></html>

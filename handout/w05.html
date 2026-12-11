@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5주 유인물 · 원점과 좌표표 · 컴퓨터 수치제어 가공</title>
+<link rel="stylesheet" href="https://hongyul67-cpu.github.io/links/handout.css">
+<style>.hd .hd-page>.hd-foot{margin-top:auto}.hd .hd-page>section.hd-q:last-of-type{margin-bottom:3mm}.hd td.l{text-align:left}.hd .hd-ex table{margin-bottom:.5mm}.hd .hd-two{align-items:start}.hd td.tall{height:13mm}.hd .hd-ex td,.hd .hd-ex th{background:#fff}.hd table{border-collapse:separate;border-spacing:0;border-top:.3mm solid #555;border-left:.3mm solid #555}.hd th,.hd td{border-width:0 .3mm .3mm 0}</style></head>
+<body class="hd">
+<nav class="hd-bar" aria-label="유인물 이동"><a href="../work-coord.html?w=5#slides">5주 수업 슬라이드</a><a href="https://hongyul67-cpu.github.io/links-master/semester/cnc.html#w5">17주 작업표</a><a href="../work-coord.html?w=5#practice">시범·연습</a><a href="m1-plus.html">보충지</a><a href="../work-coord.html#assignment">파일 과제</a><a href="../index.html">과목 홈</a><button type="button" onclick="print()">A4 인쇄</button></nav>
+<article class="hd-page">
+<header class="hd-head"><p class="hd-course">컴퓨터 수치제어 가공 · 5주(9~10차시) · 유인물 · 모듈 1 「공작물 기준 좌표 읽기」</p>
+<h1>원점과 좌표표</h1><p class="hd-who">반<span></span>번호<span></span>이름<span class="name"></span></p></header>
+<p class="hd-link"><b>오늘 볼 것</b> 슬라이드 5주 「원점을 옮기면 바뀌는 것과 그대로인 것」 · 학습지 판 가 사본 · 배우기 「좌표계」<br><b>지난주에서 받는 값</b> 3주 7번(판 가 절대좌표·차이)과 4주에 고친 목록을 함께 펴 놓으세요.</p>
+<section class="hd-ref" aria-label="받는 자료"><p class="hd-cap">받는 자료 · 원점만 옮긴 두 그림(판 아) · 판 마 구멍 중심은 원점이 왼쪽 아래일 때 (15, 19)·(85, 19)</p>
+<figure style="width:172mm;max-width:100%;margin:.5mm auto"><svg viewBox="0 0 700 180" role="img" aria-label="왼쪽은 원점이 왼쪽 아래 Q1인 판 아, 오른쪽은 같은 판의 원점을 왼쪽 위 Q5로 옮긴 그림." font-size="14.5"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker><marker id="d" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1.5L10 5L0 8.5z" fill="#111"/></marker></defs><path d="M60 140V32M78 140V32M96 140V32M114 140V32M132 140V32M150 140V32M168 140V32M186 140V32M204 140V32M60 140H204M60 122H204M60 104H204M60 86H204M60 68H204M60 50H204M60 32H204" fill="none" stroke="#c9d3d8" stroke-width="0.8"/>
+<path d="M60 140L186 140L186 86L132 50L60 50Z" fill="none" stroke="#1d3c48" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="60" cy="140" r="7" fill="#fff" stroke="#9a3b10" stroke-width="2"/><path d="M53 140H67M60 133V147" stroke="#9a3b10" stroke-width="2"/>
+<text x="132" y="22" text-anchor="middle" fill="#111" font-weight="700">판 아 · 원래 원점 Q1</text>
+<circle cx="60" cy="140" r="3.6" fill="#1d3c48"/><text x="66" y="156" text-anchor="start" fill="#9a3b10" font-weight="700">Q1</text>
+<circle cx="186" cy="140" r="3.6" fill="#1d3c48"/><text x="180" y="156" text-anchor="end" fill="#9a3b10" font-weight="700">Q2</text>
+<circle cx="186" cy="86" r="3.6" fill="#1d3c48"/><text x="180" y="80" text-anchor="end" fill="#9a3b10" font-weight="700">Q3</text>
+<circle cx="132" cy="50" r="3.6" fill="#1d3c48"/><text x="138" y="44" text-anchor="start" fill="#9a3b10" font-weight="700">Q4</text>
+<circle cx="60" cy="50" r="3.6" fill="#1d3c48"/><text x="66" y="44" text-anchor="start" fill="#9a3b10" font-weight="700">Q5</text>
+<path d="M400 152V44M418 152V44M436 152V44M454 152V44M472 152V44M490 152V44M508 152V44M526 152V44M544 152V44M400 152H544M400 134H544M400 116H544M400 98H544M400 80H544M400 62H544M400 44H544" fill="none" stroke="#c9d3d8" stroke-width="0.8"/>
+<path d="M400 152L526 152L526 98L472 62L400 62Z" fill="none" stroke="#1d3c48" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="400" cy="62" r="7" fill="#fff" stroke="#9a3b10" stroke-width="2"/><path d="M393 62H407M400 55V69" stroke="#9a3b10" stroke-width="2"/>
+<text x="472" y="22" text-anchor="middle" fill="#111" font-weight="700">같은 판 · 원점을 Q5로</text>
+<circle cx="400" cy="152" r="3.6" fill="#1d3c48"/><text x="406" y="146" text-anchor="start" fill="#9a3b10" font-weight="700">Q1</text>
+<circle cx="526" cy="152" r="3.6" fill="#1d3c48"/><text x="520" y="146" text-anchor="end" fill="#9a3b10" font-weight="700">Q2</text>
+<circle cx="526" cy="98" r="3.6" fill="#1d3c48"/><text x="520" y="92" text-anchor="end" fill="#9a3b10" font-weight="700">Q3</text>
+<circle cx="472" cy="62" r="3.6" fill="#1d3c48"/><text x="478" y="56" text-anchor="start" fill="#9a3b10" font-weight="700">Q4</text>
+<circle cx="400" cy="62" r="3.6" fill="#1d3c48"/><text x="406" y="56" text-anchor="start" fill="#9a3b10" font-weight="700">Q5</text>
+<text x="350" y="174" text-anchor="middle" fill="#111">⊕ = 프로그램 원점 · 격자 한 칸 = 10 mm · 판의 모양과 크기는 그대로</text></svg></figure></section>
+<section class="hd-q"><h2><span class="hd-n">1</span>원점을 옮기면 꼭짓점의 (절대좌표 / 변의 길이)는 바뀌고, 두 점의 (좌표 차이 / 절대좌표)는 그대로입니다. <em class="hd-kind">빈칸</em></h2>
+</section>
+<section class="hd-q"><h2><span class="hd-n">2</span>오른쪽 그림에서 Y 좌표가 음수(−)인 꼭짓점에 모두 ○ 하세요. <em class="hd-kind">표시</em></h2>
+</section>
+<section class="hd-q"><h2><span class="hd-n">3</span>바뀌는 것과 그대로인 것을 나누세요: Q2의 좌표 · Q2→Q3 차이 · 변 Q1Q2의 길이 · 원점의 위치 <em class="hd-kind">짝짓기</em></h2>
+<table><colgroup><col style="width:12%"><col style="width:38%"><col style="width:12%"><col style="width:38%"></colgroup><tbody><tr><th class="c">바뀐다</th><td class="hd-blank"></td><th class="c">그대로</th><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q hd-ex"><h2><span class="hd-n">4</span>예제 — 판 아의 원점을 Q5(0, 50)로 옮기기 — 새 좌표 = 옛 좌표 − 새 원점의 옛 좌표 <em class="hd-kind">풀이를 다 보여 줌</em></h2>
+<table><colgroup><col style="width:18%"><col style="width:16%"><col style="width:17%"><col style="width:17%"><col style="width:16%"><col style="width:16%"></colgroup><thead><tr><th class="c">꼭짓점</th><th class="c">Q1</th><th class="c">Q2</th><th class="c">Q3</th><th class="c">Q4</th><th class="c">Q5</th></tr></thead><tbody><tr><th class="c">옛 좌표</th><td class="c">(0, 0)</td><td class="c">(70, 0)</td><td class="c">(70, 30)</td><td class="c">(40, 50)</td><td class="c">(0, 50)</td></tr><tr><th class="c">새 좌표</th><td class="c">(0, −50)</td><td class="c">(70, −50)</td><td class="c">(70, −20)</td><td class="c">(40, 0)</td><td class="c">(0, 0)</td></tr></tbody></table><p>되짚기: 새 좌표의 차이 Q1→Q2 = (70, 0), Q2→Q3 = (0, 30) … 3주 표와 같다 → 형상은 그대로.</p></section>
+<section class="hd-q"><h2><span class="hd-n">5</span>판 마의 원점을 오른쪽 아래 모서리(100, 0)로 옮기면 두 구멍 중심의 좌표는? 두 구멍 사이 거리는? <em class="hd-kind">따라 풀기</em></h2>
+<table><colgroup><col style="width:16%"><col style="width:28%"><col style="width:28%"><col style="width:28%"></colgroup><thead><tr><th class="c"></th><th class="c">왼쪽 구멍 (15, 19)</th><th class="c">오른쪽 구멍 (85, 19)</th><th class="c">구멍 사이 X 거리</th></tr></thead><tbody><tr><th class="c">새 좌표</th><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">6</span>판 자(3주)의 원점을 R6(0, 50)으로 옮겨 R1~R6을 다시 쓰세요. <em class="hd-kind">따라 풀기</em></h2>
+<table><thead><tr><th class="c">R1</th><th class="c">R2</th><th class="c">R3</th><th class="c">R4</th><th class="c">R5</th><th class="c">R6</th></tr></thead><tbody><tr><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">7</span>학습지 판 가의 원점을 P5로 옮긴 사본의 P1~P5 좌표를 쓰고, 바뀐 값과 그대로인 형상 길이를 구별해 쓰세요. <em class="hd-kind">혼자 풀기</em></h2>
+<table><thead><tr><th class="c">P1</th><th class="c">P2</th><th class="c">P3</th><th class="c">P4</th><th class="c">P5</th></tr></thead><tbody><tr><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table><div class="hd-lines"><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">8</span>맞으면 ○, 틀리면 × 하세요. <em class="hd-kind">확인</em></h2>
+<p><span style="display:inline-block;margin-right:6mm">(　　) 원점을 옮기면 판이 작아진다.</span> <span style="display:inline-block;margin-right:6mm">(　　) 새 원점의 새 좌표는 (0, 0)이다.</span></p></section>
+<footer class="hd-foot"><p><b>파일 과제</b> 7번 답이 파일 과제 5번 「5주 · 원점과 좌표표」입니다. 1~5주 종이로 과제 1~5번을 완성해 냅니다.</p>
+<p><b>다음 주(6주)</b> 공구 경로 프로그램을 블록마다 읽어 시작점과 끝점을 적습니다.</p></footer>
+</article>
+</body></html>

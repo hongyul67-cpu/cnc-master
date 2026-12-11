@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3주 유인물 · 꼭짓점 좌표표 · 컴퓨터 수치제어 가공</title>
+<link rel="stylesheet" href="https://hongyul67-cpu.github.io/links/handout.css">
+<style>.hd .hd-page>.hd-foot{margin-top:auto}.hd .hd-page>section.hd-q:last-of-type{margin-bottom:3mm}.hd td.l{text-align:left}.hd .hd-ex table{margin-bottom:.5mm}.hd .hd-two{align-items:start}.hd td.tall{height:13mm}.hd .hd-ex td,.hd .hd-ex th{background:#fff}.hd table{border-collapse:separate;border-spacing:0;border-top:.3mm solid #555;border-left:.3mm solid #555}.hd th,.hd td{border-width:0 .3mm .3mm 0}</style></head>
+<body class="hd">
+<nav class="hd-bar" aria-label="유인물 이동"><a href="../work-coord.html?w=3#slides">3주 수업 슬라이드</a><a href="https://hongyul67-cpu.github.io/links-master/semester/cnc.html#w3">17주 작업표</a><a href="../work-coord.html?w=3#practice">시범·연습</a><a href="m1-plus.html">보충지</a><a href="../work-coord.html#assignment">파일 과제</a><a href="../index.html">과목 홈</a><button type="button" onclick="print()">A4 인쇄</button></nav>
+<article class="hd-page">
+<header class="hd-head"><p class="hd-course">컴퓨터 수치제어 가공 · 3주(5~6차시) · 유인물 · 모듈 1 「공작물 기준 좌표 읽기」</p>
+<h1>꼭짓점 좌표표</h1><p class="hd-who">반<span></span>번호<span></span>이름<span class="name"></span></p></header>
+<p class="hd-link"><b>오늘 볼 것</b> 슬라이드 3주 「절대좌표로 꼭짓점 적기」 · 학습지 판 가 P1~P5 · 배우기 「G90 절대지령」<br><b>지난주에서 받는 값</b> 1주에 정한 원점 P1, 2주에 구별한 공작물 좌표로 꼭짓점을 셉니다.</p>
+<section class="hd-ref" aria-label="받는 자료"><p class="hd-cap">받는 자료 · 격자 위의 두 판(수업용 가상 판)</p>
+<figure style="width:172mm;max-width:100%;margin:.5mm auto"><svg viewBox="0 0 700 206" role="img" aria-label="격자 위 두 판. 판 아는 꼭짓점 Q1~Q5, 판 자는 꼭짓점 R1~R6. 두 판 모두 원점은 왼쪽 아래 모서리이고 격자 한 칸은 10 mm." font-size="14.5"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker><marker id="d" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1.5L10 5L0 8.5z" fill="#111"/></marker></defs><path d="M50 172V28M74 172V28M98 172V28M122 172V28M146 172V28M170 172V28M194 172V28M218 172V28M242 172V28M50 172H242M50 148H242M50 124H242M50 100H242M50 76H242M50 52H242M50 28H242" fill="none" stroke="#c9d3d8" stroke-width="0.8"/>
+<path d="M50 172L218 172L218 100L146 52L50 52Z" fill="none" stroke="#1d3c48" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M50 172L80 172" stroke="#111" stroke-width="1.8" fill="none" marker-end="url(#a)"/><path d="M50 172L50 142" stroke="#111" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<text x="146" y="22" text-anchor="middle" fill="#111" font-weight="700">판 아</text>
+<circle cx="50" cy="172" r="3.6" fill="#1d3c48"/><text x="56" y="188" text-anchor="start" fill="#9a3b10" font-weight="700">Q1</text>
+<circle cx="218" cy="172" r="3.6" fill="#1d3c48"/><text x="212" y="188" text-anchor="end" fill="#9a3b10" font-weight="700">Q2</text>
+<circle cx="218" cy="100" r="3.6" fill="#1d3c48"/><text x="212" y="94" text-anchor="end" fill="#9a3b10" font-weight="700">Q3</text>
+<circle cx="146" cy="52" r="3.6" fill="#1d3c48"/><text x="152" y="46" text-anchor="start" fill="#9a3b10" font-weight="700">Q4</text>
+<circle cx="50" cy="52" r="3.6" fill="#1d3c48"/><text x="56" y="46" text-anchor="start" fill="#9a3b10" font-weight="700">Q5</text>
+<path d="M370 172V28M394 172V28M418 172V28M442 172V28M466 172V28M490 172V28M514 172V28M538 172V28M562 172V28M586 172V28M610 172V28M370 172H610M370 148H610M370 124H610M370 100H610M370 76H610M370 52H610M370 28H610" fill="none" stroke="#c9d3d8" stroke-width="0.8"/>
+<path d="M370 172L586 172L586 124L514 124L514 52L370 52Z" fill="none" stroke="#1d3c48" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M370 172L400 172" stroke="#111" stroke-width="1.8" fill="none" marker-end="url(#a)"/><path d="M370 172L370 142" stroke="#111" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<text x="490" y="22" text-anchor="middle" fill="#111" font-weight="700">판 자</text>
+<circle cx="370" cy="172" r="3.6" fill="#1d3c48"/><text x="376" y="188" text-anchor="start" fill="#9a3b10" font-weight="700">R1</text>
+<circle cx="586" cy="172" r="3.6" fill="#1d3c48"/><text x="580" y="188" text-anchor="end" fill="#9a3b10" font-weight="700">R2</text>
+<circle cx="586" cy="124" r="3.6" fill="#1d3c48"/><text x="580" y="118" text-anchor="end" fill="#9a3b10" font-weight="700">R3</text>
+<circle cx="514" cy="124" r="3.6" fill="#1d3c48"/><text x="520" y="118" text-anchor="start" fill="#9a3b10" font-weight="700">R4</text>
+<circle cx="514" cy="52" r="3.6" fill="#1d3c48"/><text x="508" y="46" text-anchor="end" fill="#9a3b10" font-weight="700">R5</text>
+<circle cx="370" cy="52" r="3.6" fill="#1d3c48"/><text x="376" y="46" text-anchor="start" fill="#9a3b10" font-weight="700">R6</text>
+<text x="42" y="177" text-anchor="end" fill="#111">원점</text>
+<text x="362" y="177" text-anchor="end" fill="#111">원점</text>
+<text x="350" y="200" text-anchor="middle" fill="#111">격자 한 칸 = 10 mm · 원점은 두 판 모두 왼쪽 아래 모서리</text></svg></figure></section>
+<section class="hd-q"><h2><span class="hd-n">1</span>G90(절대지령)의 좌표는 모두 (　　　　　)에서 잰 값이고, 이웃한 두 점의 좌표 차이는 (뒤 점 − 앞 점 / 앞 점 − 뒤 점)으로 구합니다. <em class="hd-kind">빈칸</em></h2>
+</section>
+<section class="hd-q"><h2><span class="hd-n">2</span>판 아에서 X 좌표가 70인 꼭짓점 모두에 ○, Y 좌표가 50인 꼭짓점 모두에 △를 하세요. <em class="hd-kind">표시</em></h2>
+</section>
+<section class="hd-q"><h2><span class="hd-n">3</span>격자의 점을 좌표와 이으세요: Q3 · Q4 · R4 　/　 가 (60, 20) · 나 (70, 30) · 다 (40, 50) <em class="hd-kind">짝짓기</em></h2>
+<table><tbody><tr><th class="c">Q3</th><td class="hd-blank"></td><th class="c">Q4</th><td class="hd-blank"></td><th class="c">R4</th><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q hd-ex"><h2><span class="hd-n">4</span>예제 — 판 아의 꼭짓점 좌표와 이웃한 점의 차이 <em class="hd-kind">풀이를 다 보여 줌</em></h2>
+<table><colgroup><col style="width:16%"><col style="width:18%"><col style="width:16%"><col style="width:16%"><col style="width:16%"><col style="width:18%"></colgroup><thead><tr><th class="c">꼭짓점</th><th class="c">Q1</th><th class="c">Q2</th><th class="c">Q3</th><th class="c">Q4</th><th class="c">Q5</th></tr></thead><tbody><tr><th class="c">절대좌표</th><td class="c">(0, 0)</td><td class="c">(70, 0)</td><td class="c">(70, 30)</td><td class="c">(40, 50)</td><td class="c">(0, 50)</td></tr><tr><th class="c">다음 점까지 차이</th><td class="l">Q2−Q1 = (70, 0)</td><td class="l">(0, 30)</td><td class="l">(−30, 20)</td><td class="l">(−40, 0)</td><td class="l">Q1−Q5 = (0, −50)</td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">5</span>판 자의 꼭짓점 R1~R6의 절대좌표를 쓰세요. <em class="hd-kind">따라 풀기</em></h2>
+<table><thead><tr><th class="c">R1</th><th class="c">R2</th><th class="c">R3</th><th class="c">R4</th><th class="c">R5</th><th class="c">R6</th></tr></thead><tbody><tr><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">6</span>R1→R2→…→R6→R1 순서로 이웃한 두 점의 차이를 쓰세요. 차이의 X끼리, Y끼리 더하면 얼마인가요? <em class="hd-kind">따라 풀기</em></h2>
+<table><thead><tr><th class="c">R1→R2</th><th class="c">R2→R3</th><th class="c">R3→R4</th><th class="c">R4→R5</th><th class="c">R5→R6</th><th class="c">R6→R1</th><th class="c">합</th></tr></thead><tbody><tr><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">7</span>학습지 판 가의 P1~P5 절대좌표를 쓰고, P1→P2→P3→P4→P5→P1 순서로 이웃한 두 점의 차이를 구하세요. <em class="hd-kind">혼자 풀기</em></h2>
+<table><colgroup><col style="width:16%"><col style="width:17%"><col style="width:17%"><col style="width:17%"><col style="width:17%"><col style="width:16%"></colgroup><thead><tr><th class="c"></th><th class="c">P1</th><th class="c">P2</th><th class="c">P3</th><th class="c">P4</th><th class="c">P5</th></tr></thead><tbody><tr><th class="c">절대좌표</th><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr><tr><th class="c">다음 점까지 차이</th><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">8</span>맞으면 ○, 틀리면 × 하세요. <em class="hd-kind">확인</em></h2>
+<p><span style="display:inline-block;margin-right:6mm">(　　) 한 바퀴 돈 차이를 모두 더하면 (0, 0)이다.</span> <span style="display:inline-block;margin-right:6mm">(　　) 절대좌표는 바로 앞 점에서 잰 값이다.</span></p></section>
+<footer class="hd-foot"><p><b>파일 과제</b> 7번 표는 파일 과제 3번 「3주 · 꼭짓점 좌표표」에 그대로 옮깁니다.</p>
+<p><b>다음 주(4주)</b> 같은 꼭짓점을 증분지령(G91)으로 이어 그리고 3주 표와 대조합니다.</p></footer>
+</article>
+</body></html>

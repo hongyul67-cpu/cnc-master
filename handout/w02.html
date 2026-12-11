@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2주 유인물 · 좌표 기준 비교표 · 컴퓨터 수치제어 가공</title>
+<link rel="stylesheet" href="https://hongyul67-cpu.github.io/links/handout.css">
+<style>.hd .hd-page>.hd-foot{margin-top:auto}.hd .hd-page>section.hd-q:last-of-type{margin-bottom:3mm}.hd td.l{text-align:left}.hd .hd-ex table{margin-bottom:.5mm}.hd .hd-two{align-items:start}.hd td.tall{height:13mm}.hd .hd-ex td,.hd .hd-ex th{background:#fff}.hd table{border-collapse:separate;border-spacing:0;border-top:.3mm solid #555;border-left:.3mm solid #555}.hd th,.hd td{border-width:0 .3mm .3mm 0}</style></head>
+<body class="hd">
+<nav class="hd-bar" aria-label="유인물 이동"><a href="../work-coord.html?w=2#slides">2주 수업 슬라이드</a><a href="https://hongyul67-cpu.github.io/links-master/semester/cnc.html#w2">17주 작업표</a><a href="../work-coord.html?w=2#practice">시범·연습</a><a href="m1-plus.html">보충지</a><a href="../work-coord.html#assignment">파일 과제</a><a href="../index.html">과목 홈</a><button type="button" onclick="print()">A4 인쇄</button></nav>
+<article class="hd-page">
+<header class="hd-head"><p class="hd-course">컴퓨터 수치제어 가공 · 2주(3~4차시) · 유인물 · 모듈 1 「공작물 기준 좌표 읽기」</p>
+<h1>좌표 기준 비교표</h1><p class="hd-who">반<span></span>번호<span></span>이름<span class="name"></span></p></header>
+<p class="hd-link"><b>오늘 볼 것</b> 슬라이드 2주 「기계 좌표와 공작물 좌표」 · 학습지 판 가 기계 화면 ㉮·㉯ · 배우기 「G54」<br><b>지난주에서 받는 값</b> 1주에 정한 판 가의 원점 P1(왼쪽 아래 모서리)을 그대로 씁니다.</p>
+<section class="hd-ref" aria-label="받는 자료"><p class="hd-cap">받는 자료 · 판 마를 기계 테이블에 물린 모습(수업용 가상 기계) · 두 좌표를 바꾸는 식</p>
+<figure style="width:172mm;max-width:100%;margin:.5mm auto"><svg viewBox="0 0 700 184" role="img" aria-label="기계 테이블 오른쪽 위 끝에 기계 원점이 있고, 테이블 위 판 마의 왼쪽 아래 모서리가 공작물 원점이다. 점선 화살표 G54가 기계 원점에서 공작물 원점으로 이어진다. 오른쪽에 두 좌표를 바꾸는 식." font-size="14.5"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker><marker id="d" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1.5L10 5L0 8.5z" fill="#111"/></marker></defs><g transform="translate(0 18)">
+<rect x="20" y="8" width="300" height="150" rx="4" fill="#f7f9fa" stroke="#222" stroke-width="1.8"/>
+<text x="30" y="28" text-anchor="start" fill="#111">기계 테이블(위에서 본 모습)</text>
+<circle cx="306" cy="16" r="6" fill="#111"/>
+<path d="M60 142L190 142L190 64L60 64Z" fill="none" stroke="#1d3c48" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="79.5" cy="117.3" r="7.15" fill="#fff" stroke="#1d3c48" stroke-width="2"/><path d="M66.35 117.3H92.65" stroke="#666" stroke-width="1" stroke-dasharray="12 3 2 3" fill="none"/><path d="M79.5 104.15V130.45" stroke="#666" stroke-width="1" stroke-dasharray="12 3 2 3"/>
+<circle cx="170.5" cy="117.3" r="7.15" fill="#fff" stroke="#1d3c48" stroke-width="2"/><path d="M157.35 117.3H183.65" stroke="#666" stroke-width="1" stroke-dasharray="12 3 2 3" fill="none"/><path d="M170.5 104.15V130.45" stroke="#666" stroke-width="1" stroke-dasharray="12 3 2 3"/>
+<circle cx="60" cy="142" r="7" fill="#fff" stroke="#9a3b10" stroke-width="2"/><path d="M53 142H67M60 135V149" stroke="#9a3b10" stroke-width="2"/>
+<text x="125" y="56" text-anchor="middle" fill="#111">판 마(RB-20 바닥판)</text>
+<text x="72" y="157" text-anchor="start" fill="#111">공작물 원점</text>
+<path d="M300 20L68 136" stroke="#111" stroke-width="1.4" fill="none" marker-end="url(#a)" stroke-dasharray="6 4"/>
+<text x="252" y="72" text-anchor="start" fill="#111" font-weight="700">G54</text>
+<text x="350" y="34" text-anchor="start" fill="#111" font-weight="700">기계 좌표 = 공작물 좌표 + G54 등록값</text>
+<text x="350" y="60" text-anchor="start" fill="#111" font-weight="700">공작물 좌표 = 기계 좌표 − G54 등록값</text>
+<text x="350" y="92" text-anchor="start" fill="#111">· 기계 원점은 테이블 오른쪽 위 끝에 있어</text>
+<text x="362" y="112" text-anchor="start" fill="#111">공작물 쪽 기계 좌표는 보통 −값입니다.</text>
+<text x="350" y="138" text-anchor="start" fill="#111">· 구멍 중심(공작물 좌표, mm):</text>
+<text x="362" y="158" text-anchor="start" fill="#111">왼쪽 (15, 19) · 오른쪽 (85, 19)</text>
+</g>
+<text x="306" y="16" text-anchor="middle" fill="#111" font-weight="700">기계 원점 ●</text></svg></figure></section>
+<section class="hd-q"><h2><span class="hd-n">1</span>G54에 등록하는 값은 (기계 원점 / 공작물 원점)에서 본 (기계 원점 / 공작물 원점)의 위치입니다. 알맞은 말에 ○ 하세요. <em class="hd-kind">빈칸</em></h2>
+</section>
+<section class="hd-q"><h2><span class="hd-n">2</span>그림에서 기계 원점에 □, 공작물 원점에 △를 하고 두 점을 잇는 화살표 옆에 「G54」라고 쓰세요. <em class="hd-kind">표시</em></h2>
+</section>
+<section class="hd-q"><h2><span class="hd-n">3</span>값이 어느 좌표인지 짝지으세요(기계 / 공작물). <em class="hd-kind">짝짓기</em></h2>
+<table><colgroup><col style="width:12%"><col style="width:23%"><col style="width:25%"><col style="width:18%"><col style="width:22%"></colgroup><thead><tr><th class="c">값</th><th class="c">프로그램 X15.0 Y19.0</th><th class="c">기계 화면 X-265.000</th><th class="c">G54 등록값</th><th class="c">도면으로 센 위치</th></tr></thead><tbody><tr><th class="c">좌표</th><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q hd-ex"><h2><span class="hd-n">4</span>예제 — G54 X-300.000 Y-150.000일 때 두 방향으로 바꾸기 <em class="hd-kind">풀이를 다 보여 줌</em></h2>
+<table><colgroup><col style="width:24%"><col style="width:48%"><col style="width:28%"></colgroup><thead><tr><th class="c">주어진 것</th><th class="c">식</th><th class="c">답</th></tr></thead><tbody><tr><td class="l">공작물 (40, 30)</td><td class="l">X: 40 + (−300) / Y: 30 + (−150)</td><td class="c">기계 (−260, −120)</td></tr><tr><td class="l">기계 (−220, −110)</td><td class="l">X: −220 − (−300) / Y: −110 − (−150)</td><td class="c">공작물 (80, 40)</td></tr><tr><td class="l">되짚기</td><td class="l">답에 G54를 다시 더하거나 빼 처음 값이 나오나?</td><td class="c">(−260)−(−300)=40 ○</td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">5</span>G54 X-280.000 Y-140.000. 판 마 왼쪽 구멍 중심(15, 19)의 기계 좌표를 구하세요. <em class="hd-kind">따라 풀기</em></h2>
+<table><colgroup><col style="width:24%"><col style="width:48%"><col style="width:28%"></colgroup><thead><tr><th class="c">주어진 것</th><th class="c">식</th><th class="c">답</th></tr></thead><tbody><tr><td class="l">공작물 (15, 19)</td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">6</span>같은 G54에서 기계 화면이 X-195.000 Y-121.000입니다. 공작물 좌표와 어느 구멍인지 쓰세요. <em class="hd-kind">따라 풀기</em></h2>
+<table><colgroup><col style="width:24%"><col style="width:48%"><col style="width:28%"></colgroup><thead><tr><th class="c">주어진 것</th><th class="c">식</th><th class="c">답 · 어느 구멍</th></tr></thead><tbody><tr><td class="l">기계 (−195, −121)</td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">7</span>판 가 학습지의 G54(X-250.000 Y-120.000)와 화면 ㉮·㉯를 보고, 각각 기계/공작물 중 무엇이고 어느 꼭짓점인지 쓴 뒤 하나를 다른 좌표로 바꾸세요. <em class="hd-kind">혼자 풀기</em></h2>
+<div class="hd-lines"><i></i><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">8</span>맞으면 ○, 틀리면 × 하세요. <em class="hd-kind">확인</em></h2>
+<p><span style="display:inline-block;margin-right:6mm">(　　) 공작물을 옮겨 물리면 G54 값을 다시 잰다.</span> <span style="display:inline-block;margin-right:6mm">(　　) 기계 좌표와 공작물 좌표는 늘 같은 수다.</span></p></section>
+<footer class="hd-foot"><p><b>파일 과제</b> 7번 답은 파일 과제 2번 「2주 · 좌표 기준 비교표」에 씁니다.</p>
+<p><b>다음 주(3주)</b> 공작물 좌표로 판의 꼭짓점을 절대좌표(G90)로 적습니다.</p></footer>
+</article>
+</body></html>
