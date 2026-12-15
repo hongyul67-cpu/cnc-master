@@ -81,16 +81,24 @@ function measure(dim) {
     line = [[0,40],[r.riserBottom + (r.riserTop - r.riserBottom) * 0.5,40]]; how = '왼쪽 면부터 계단 수직면까지';
   }
   if (dim === 'E') {
-    text = slanted ? 'E 아래 끝 ' + mm(80 - r.riserBottom) + ' (계단 윗면 길이)' : 'E ' + mm(80 - r.riserBottom);
+    text = slanted ? 'E 아래 끝 ' + mm(80 - r.riserBottom) + ' / 위 끝 ' + mm(80 - r.riserTop) : 'E ' + mm(80 - r.riserBottom);
     line = [[r.riserBottom,24],[80,24]]; how = '계단 수직면부터 오른쪽 면까지';
   }
   if (dim === 'DR') {
     text = 'D(오른쪽 면 기준) ' + mm(80 - r.riserBottom);
-    line = [[80,24],[r.riserBottom,24]]; how = '오른쪽 면부터 계단 수직면까지 — 도면의 D와 기준면이 다릅니다';
+    line = [[80,24],[r.riserBottom,24]]; how = '오른쪽 면부터 계단 아래 끝까지 — 도면의 D와 기준면이 다릅니다';
   }
   mline.setAttribute('d', 'M' + sx(line[0][0]) + ' ' + sy(line[0][1]) + 'L' + sx(line[1][0]) + ' ' + sy(line[1][1]));
+  // 기울어진 계단의 중간 폭은 측정값이 아니다. 두 위치에서 잰 가로 거리를 따로 표시한다.
+  if (slanted && (dim === 'D' || dim === 'E')) {
+    const base = dim === 'D' ? 0 : 80;
+    const mark = (x,y) => 'M' + sx(base) + ' ' + sy(y) + 'H' + sx(x) +
+      'M' + sx(x) + ' ' + (sy(y)-4) + 'v8';
+    mline.setAttribute('d',mark(r.riserBottom,30) + mark(r.riserTop,50));
+    how = (dim === 'D' ? '왼쪽' : '오른쪽') + ' 기준면부터 계단의 아래 끝과 위 끝까지의 가로 거리';
+  }
   readout.textContent = r.name + ' · ' + text + ' mm';
-  note.textContent = '잰 곳: ' + how + (slanted && (dim === 'D' || dim === 'E') ? '. 계단 수직면이 기울어 위아래 값이 다릅니다.' : '.');
+  note.textContent = '잰 곳: ' + how + (slanted && (dim === 'D' || dim === 'E') ? '. 계단이 기울어 위아래 값이 다릅니다. 아래 끝은 높이 30 mm, 위 끝은 높이 50 mm에서 비교합니다.' : '.');
 }
 document.querySelectorAll('.pick').forEach(button => button.addEventListener('click', () => {
   run = button.dataset.run;
