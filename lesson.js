@@ -39,13 +39,13 @@
   function svg(w, h, body) {
     return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" ' +
       'style="max-height:34vh" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">' +
-      /* 슬라이드 그림에는 빈칸의 정답 코드를 쓰지 않는다 — G?? 로 두고 요점의 빈칸을 눌러 연다 */
+      /* 설명 그림에 코드와 기능을 함께 적고 복습에서 근거를 묻는다. */
   /* 흰 종이 바탕 — 공용 뷰어의 그림 칸이 어두워 바탕이 없으면 회색 글자가 묻힌다 */
       '<rect x="1" y="1" width="' + (w - 2) + '" height="' + (h - 2) + '" rx="12" fill="#fff" stroke="#e5e7eb" stroke-width="2"/>' +
       body + '</svg>';
   }
   /* 배우기와 같은 그림 — figs.js(links/fig.js) 에 있으면 그것을, 없으면 이 파일의 옛 그림을 쓴다.
-     슬라이드는 빈칸이 정답이라 그림의 정답 이름표(ans)를 ? 로 가린다(labels:false). */
+     설명용 도해는 처음부터 표기를 표시한다. */
   function shared(key, fallback) {
     return (global.FIG && global.FIG.has && global.FIG.has(key)) ? global.FIG.svgOf(key, { labels: true }) : fallback;
   }
@@ -66,8 +66,8 @@
     if (m === '머시닝센터') return { c: C.mct, bg: C.mctBg };
     return { c: C.both, bg: C.bothBg };
   }
-  /* 코드 한 개를 큼직한 명판으로 — 뜻은 쓰지 않는다(정답이 새면 안 된다) */
-  function plate(code, machine, grp) {
+  /* 코드 한 개를 큼직한 명판으로 — 코드와 기능을 나란히 표시한다 */
+  function plate(code, machine, grp, meaning) {
     var t = tone(machine);
     var gl = (grp === 'M') ? '보조기능 M' : ('그룹 ' + grp);
     return svg(440, 168,
@@ -76,20 +76,21 @@
       tx(80, 42, esc(machine), { size: 15, b: 1, a: 'middle', c: t.c }) +
       box(302, 22, 116, 30, '#fff', t.c, 15) +
       tx(360, 42, gl, { size: 14, a: 'middle', c: t.c }) +
-      tx(220, 122, esc(code), { size: 66, b: 1, a: 'middle', c: t.c, mono: 1 }));
+      tx(220, 109, esc(code), { size: 57, b: 1, a: 'middle', c: t.c, mono: 1 }) +
+      tx(220, 141, esc(meaning), {size:Math.min(18,Math.floor(390/meaning.length)),b:1,a:'middle',c:C.ink}));
   }
-  /* 같은 번호를 두 기계에 나란히 — 뜻은 빈칸으로 뺀다 */
-  function versus(code) {
+  /* 같은 번호를 두 기계에 나란히 — 두 기계의 기능을 함께 비교한다 */
+  function versus(code,lathe,mill) {
     return svg(560, 190,
       tx(280, 26, esc(code) + ' — 기계에 따라 뜻이 갈립니다', { size: 16, b: 1, a: 'middle', c: C.warn }) +
       box(14, 40, 254, 136, C.latheBg, C.lathe, 16) +
       tx(141, 68, 'CNC 선반', { size: 15, b: 1, a: 'middle', c: C.lathe }) +
       tx(141, 130, esc(code), { size: 50, b: 1, a: 'middle', c: C.lathe, mono: 1 }) +
-      tx(141, 158, '뜻은 ?', { size: 15, a: 'middle', c: C.dim }) +
+      tx(141, 158, esc(lathe), { size: 15, a: 'middle', c: C.dim }) +
       box(292, 40, 254, 136, C.mctBg, C.mct, 16) +
       tx(419, 68, '머시닝센터', { size: 15, b: 1, a: 'middle', c: C.mct }) +
       tx(419, 130, esc(code), { size: 50, b: 1, a: 'middle', c: C.mct, mono: 1 }) +
-      tx(419, 158, '뜻은 ?', { size: 15, a: 'middle', c: C.dim }) +
+      tx(419, 158, esc(mill), { size: 15, a: 'middle', c: C.dim }) +
       tx(280, 118, '≠', { size: 30, b: 1, a: 'middle', c: C.warn }));
   }
 
@@ -154,12 +155,12 @@
       tx(280, 26, '표 1-12  CNC 선반과 머시닝센터의 이송 구분', { size: 15, b: 1, a: 'middle', c: C.dim }) +
       box(14, 40, 260, 130, C.latheBg, C.lathe, 14) +
       tx(144, 66, 'CNC 선반', { size: 16, b: 1, a: 'middle', c: C.lathe }) +
-      tx(40, 104, 'G??', { size: 24, b: 1, c: C.lathe, mono: 1 }) + tx(112, 104, '분당 이송 mm/min', { size: 15 }) +
-      tx(40, 142, 'G??', { size: 24, b: 1, c: C.lathe, mono: 1 }) + tx(112, 142, '회전당 이송 mm/rev', { size: 15 }) +
+      tx(40, 104, 'G98', { size: 24, b: 1, c: C.lathe, mono: 1 }) + tx(112, 104, '분당 이송 mm/min', { size: 15 }) +
+      tx(40, 142, 'G99', { size: 24, b: 1, c: C.lathe, mono: 1 }) + tx(112, 142, '회전당 이송 mm/rev', { size: 15 }) +
       box(286, 40, 260, 130, C.mctBg, C.mct, 14) +
       tx(416, 66, '머시닝센터', { size: 16, b: 1, a: 'middle', c: C.mct }) +
-      tx(312, 104, 'G??', { size: 24, b: 1, c: C.mct, mono: 1 }) + tx(384, 104, '분당 이송 mm/min', { size: 15 }) +
-      tx(312, 142, 'G??', { size: 24, b: 1, c: C.mct, mono: 1 }) + tx(384, 142, '회전당 이송 mm/rev', { size: 15 })),
+      tx(312, 104, 'G94', { size: 24, b: 1, c: C.mct, mono: 1 }) + tx(384, 104, '분당 이송 mm/min', { size: 15 }) +
+      tx(312, 142, 'G95', { size: 24, b: 1, c: C.mct, mono: 1 }) + tx(384, 142, '회전당 이송 mm/rev', { size: 15 })),
     pts: [
       '이송은 어드레스 <b>F</b> 로 준다. 그런데 F 의 <b>단위</b>를 정하는 코드가 기계마다 다르다',
       'CNC 선반 — 분당이송 {{G98}} · 회전당이송 {{G99}}',
@@ -208,7 +209,7 @@
     u: U1, t: '보정 — 켰으면 반드시 끈다',
     svg: svg(560, 168,
       box(16, 28, 168, 116, C.paper, C.ok, 14) +
-      tx(100, 56, 'G?? / G??', { size: 20, b: 1, a: 'middle', c: C.ok, mono: 1 }) +
+      tx(100, 56, 'G41 / G42', { size: 20, b: 1, a: 'middle', c: C.ok, mono: 1 }) +
       tx(100, 84, '보정 켜기', { size: 15, a: 'middle' }) +
       tx(100, 112, '좌측 / 우측', { size: 13, a: 'middle', c: C.dim }) +
       tx(100, 134, '진행방향 기준', { size: 12, a: 'middle', c: C.dim }) +
@@ -218,9 +219,9 @@
       tx(302, 104, '…', { size: 22, a: 'middle', c: C.dim }) +
       tx(398, 92, '→', { size: 30, a: 'middle', c: C.dim }) +
       box(420, 28, 124, 116, '#fef2f2', C.warn, 14) +
-      tx(482, 56, 'G??', { size: 20, b: 1, a: 'middle', c: C.warn, mono: 1 }) +
+      tx(482, 56, 'G40', { size: 20, b: 1, a: 'middle', c: C.warn, mono: 1 }) +
       tx(482, 84, '보정 끄기', { size: 15, a: 'middle' }) +
-      tx(482, 118, '안 끄면 사고', { size: 13, a: 'middle', c: C.warn })),
+      tx(482, 118, '보정 상태 확인', { size: 13, a: 'middle', c: C.warn })),
     pts: [
       '보정을 켜는 것은 <b>{{G41}}</b>(좌측) · <b>{{G42}}</b>(우측), 끄는 것은 <b>{{G40}}</b> 이다',
       '좌·우는 <b>공구가 나아가는 방향을 기준</b>으로 본다',
@@ -317,7 +318,7 @@
   VS.forEach(function (v) {
     L.push({
       u: U2, t: v.c,
-      svg: versus(v.c),
+      svg: versus(v.c,v.l,v.m),
       pts: [
         'CNC 선반 — <b>{{' + v.l + '}}</b>',
         '머시닝센터 — <b>{{' + v.m + '}}</b>',
@@ -360,7 +361,7 @@
             ? 'M 은 <b>{{보조기능}}</b> — 주축·절삭유·프로그램 끝처럼 <b>기계를 켜고 끄는</b> 일을 맡는다'
             : 'G 는 <b>{{준비기능}}</b> — 어떻게 움직일지를 정한다',
           '슬라이드마다 <b>그룹</b>이 함께 적혀 있다. 그룹 <b>{{00}}</b> 이면 그 블록에서만 듣는다',
-          '뜻은 파란 빈칸 안에 있다 — <b>먼저 물어보고</b> 열자',
+          '코드명과 뜻을 함께 보고 <b>어떤 역할인지</b> 설명하자',
           m === '선반' ? '<span style="color:#dc2626">⚠ 표시가 있는 코드는 머시닝센터에서 뜻이 다르다</span>'
             : (m === '머시닝센터' ? '<span style="color:#dc2626">⚠ 표시가 있는 코드는 선반에서 뜻이 다르다</span>'
               : '여기서는 대표적인 M 코드를 배운다. 지원 기능과 동작은 기종에 따라 다르다')
@@ -383,9 +384,9 @@
         }
         L.push({
           u: u, t: r.c,
-          svg: plate(r.c, r.m, r.grp),
+          svg: plate(r.c, r.m, r.grp, r.f),
           pts: pts,
-          ask: r.c + ' — 무엇을 하는 코드일까요? 옆 사람에게 먼저 말해 보세요.'
+          ask: r.c + ' — 기계와 그룹을 먼저 말하고 어떤 역할인지 짝에게 설명해 보세요.'
         });
       });
     });
