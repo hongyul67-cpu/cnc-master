@@ -1727,6 +1727,12 @@ function finish(v){
     '<div id="rankBox" style="margin-top:12px"></div>' +
     '<div id="rSubmitAnchor" style="margin-top:12px"></div></div>'));
 
+  if(quiz.mode==='game'){
+    var replay = el('<div class="card row"><button class="btn btn-primary" id="codeAgain">코드 맞히기 다시 하기</button><button class="btn" id="codeMenu">게임 메뉴로</button></div>');
+    v.appendChild(replay);
+    replay.querySelector('#codeAgain').onclick=function(){startGame('code');};
+    replay.querySelector('#codeMenu').onclick=function(){go('game');};
+  }
   var bad = quiz.picks.filter(function(p){ return !p.ok; });
   if(bad.length){
     v.appendChild(el('<div class="card"><h3>📕 틀린 문제</h3></div>'));
