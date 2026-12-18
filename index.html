@@ -1408,10 +1408,9 @@ function startGame(k){
 function makeCodeQuestions(n){
   var pool = CODES.filter(function(r){ return r.f; });
   var out = [], used = {};
-  var tries = 0;
-  while(out.length < n && tries < 800){
-    tries++;
-    var r = pool[Math.floor(Math.random()*pool.length)];
+  var order = shuffle(pool);
+  for(var pos = 0; pos < order.length && out.length < n; pos++){
+    var r = order[pos];
     var key = r.m + r.c;
     if(used[key]) continue;
     // 같은 기계 안에서 오답을 뽑되, 기능이 같은 것은 제외한다
